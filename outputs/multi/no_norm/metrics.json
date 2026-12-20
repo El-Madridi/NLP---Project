@@ -1,0 +1,8 @@
+{
+  "joint": {
+    "token_f1": 0.9224818715619607,
+    "sentiment_f1": 0.5188403862372634,
+    "seconds": 43.687000000005355,
+    "shared_encoding_seconds": 20.75
+  }
+}
