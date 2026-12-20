@@ -1,0 +1,63 @@
+model,source,word,replacement,position,kind,label,flip,error,review
+adjusted,533,الشعب,people,start,other / unknown,positive,False,True,context sensitive
+adjusted,533,في,in,middle,other / unknown,positive,False,True,context sensitive
+adjusted,1810,على,on,start,other / unknown,positive,False,True,context sensitive
+adjusted,1810,إلى,to,start,other / unknown,positive,False,True,context sensitive
+adjusted,1810,من,from,end,other / unknown,positive,False,True,context sensitive
+adjusted,665,اليوم,today,start,other / unknown,positive,False,True,lexical match only
+adjusted,7997,عن,about,middle,other / unknown,positive,True,True,context sensitive
+adjusted,7997,الثورة,revolution,end,other / unknown,positive,True,True,lexical match only
+adjusted,5692,مصر,Egypt,middle,other / unknown,positive,True,True,lexical match only
+adjusted,7377,شكرا,thanks,start,other / unknown,positive,True,True,lexical match only
+adjusted,6042,كل,every,end,other / unknown,positive,False,True,context sensitive
+adjusted,6042,المصريين,Egyptians,end,other / unknown,positive,False,True,lexical match only
+adjusted,2158,صباح,morning,start,other / unknown,positive,False,False,lexical match only
+adjusted,2158,جديد,new,middle,other / unknown,positive,False,False,lexical match only
+adjusted,2158,يوم,day,middle,other / unknown,positive,False,False,lexical match only
+adjusted,4370,فريق,team,start,other / unknown,positive,False,True,lexical match only
+adjusted,4370,الى,to,middle,other / unknown,positive,False,True,context sensitive
+adjusted,4370,فى,in,middle,other / unknown,positive,False,True,context sensitive
+adjusted,1719,بلد,country,middle,other / unknown,positive,False,False,lexical match only
+adjusted,1719,جميلة,beautiful,middle,positive cue,positive,False,False,lexical match only
+adjusted,7427,رئيس,president,start,other / unknown,positive,False,True,context sensitive
+adjusted,7427,الناس,people,end,other / unknown,positive,False,True,lexical match only
+adjusted,1781,الحب,love,start,positive cue,positive,False,False,lexical match only
+adjusted,1118,مع,with,middle,other / unknown,positive,False,True,lexical match only
+adjusted,9292,الدولة,state,start,other / unknown,negative,False,True,lexical match only
+adjusted,102,قبل,before,start,other / unknown,negative,False,False,lexical match only
+adjusted,4010,سنوات,years,start,other / unknown,negative,False,False,lexical match only
+adjusted,5803,فشل,failure,start,negative cue,negative,False,False,lexical match only
+adjusted,4061,مساء,evening,start,other / unknown,negative,False,True,lexical match only
+adjusted,6059,الرئيس,president,end,other / unknown,negative,False,False,context sensitive
+adjusted,7874,الشارع,street,start,other / unknown,negative,False,True,lexical match only
+adjusted,4892,بعد,after,start,other / unknown,negative,False,False,lexical match only
+adjusted,4327,الشرطة,police,end,other / unknown,negative,False,True,lexical match only
+adjusted,1070,الوقت,time,middle,other / unknown,negative,True,True,lexical match only
+adjusted,1820,بدون,without,end,other / unknown,negative,False,True,lexical match only
+adjusted,3229,مشكلة,problem,start,negative cue,negative,False,True,lexical match only
+adjusted,3229,الصحافة,press,start,other / unknown,negative,False,True,lexical match only
+adjusted,8351,الانتخابات,elections,middle,other / unknown,negative,False,True,lexical match only
+adjusted,9119,جديدة,new,middle,other / unknown,negative,False,False,lexical match only
+adjusted,4450,فقط,only,middle,other / unknown,negative,False,True,lexical match only
+adjusted,965,صوت,voice,middle,other / unknown,negative,False,True,context sensitive
+adjusted,5094,مدرسة,school,start,other / unknown,negative,False,False,lexical match only
+adjusted,8209,العالم,world,end,other / unknown,negative,False,True,context sensitive
+adjusted,360,حرية,freedom,end,other / unknown,negative,True,True,lexical match only
+adjusted,8879,تجربة,experience,start,other / unknown,neutral,False,True,context sensitive
+adjusted,8879,نجاح,success,middle,positive cue,neutral,False,True,lexical match only
+adjusted,5549,سنة,year,end,other / unknown,neutral,False,False,context sensitive
+adjusted,3472,الحكومة,government,end,other / unknown,neutral,False,False,lexical match only
+adjusted,8222,جميل,beautiful,start,positive cue,neutral,False,True,lexical match only
+adjusted,2074,سيئة,bad,end,negative cue,neutral,False,False,lexical match only
+adjusted,5707,فكرة,idea,end,other / unknown,neutral,False,False,lexical match only
+adjusted,2769,هنا,here,start,other / unknown,neutral,False,False,lexical match only
+adjusted,2495,شيء,thing,end,other / unknown,neutral,False,False,lexical match only
+adjusted,7564,القصة,story,start,other / unknown,neutral,False,False,lexical match only
+adjusted,1332,الحياة,life,middle,other / unknown,neutral,False,True,lexical match only
+adjusted,4058,فرصة,chance,middle,other / unknown,neutral,True,False,lexical match only
+adjusted,2295,الحرية,freedom,start,other / unknown,neutral,False,False,lexical match only
+adjusted,3402,حب,love,start,positive cue,neutral,False,False,context sensitive
+adjusted,6094,السلام,peace,middle,other / unknown,neutral,True,False,context sensitive
+adjusted,6094,الحقيقة,truth,middle,other / unknown,neutral,True,False,lexical match only
+adjusted,940,حياة,life,end,other / unknown,neutral,False,False,lexical match only
+adjusted,2877,اخبار,news,start,other / unknown,neutral,False,False,lexical match only
