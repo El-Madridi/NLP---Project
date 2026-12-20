@@ -1,0 +1,49 @@
+{
+  "token_f1": 0.9179368082686482,
+  "sentiment_f1": 0.5651701739267413,
+  "shared_encoding_seconds": 21.359000000025844,
+  "evaluation_seconds": 1.422000000020489,
+  "selected_lr": 1e-05,
+  "training": {
+    "validation_f1": 0.5680476172942437,
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "seconds": 43.85899999999674
+  },
+  "classes": {
+    "negative": {
+      "precision": 0.6212765957446809,
+      "recall": 0.43452380952380953,
+      "f1-score": 0.51138353765324,
+      "support": 336.0
+    },
+    "neutral": {
+      "precision": 0.8034643570952699,
+      "recall": 0.904047976011994,
+      "f1-score": 0.8507936507936508,
+      "support": 1334.0
+    },
+    "positive": {
+      "precision": 0.45161290322580644,
+      "recall": 0.2641509433962264,
+      "f1-score": 0.3333333333333333,
+      "support": 159.0
+    },
+    "accuracy": 0.762165117550574,
+    "macro avg": {
+      "precision": 0.6254512853552524,
+      "recall": 0.5342409096440099,
+      "f1-score": 0.5651701739267413,
+      "support": 1829.0
+    },
+    "weighted avg": {
+      "precision": 0.7394077857562635,
+      "recall": 0.762165117550574,
+      "f1-score": 0.7434574077693924,
+      "support": 1829.0
+    }
+  }
+}
