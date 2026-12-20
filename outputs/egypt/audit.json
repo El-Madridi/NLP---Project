@@ -1,0 +1,9 @@
+{
+  "input": 4100,
+  "duplicate": 10,
+  "excluded_conflicts": 18,
+  "train": 2451,
+  "validation": 811,
+  "test": 810,
+  "possible_arabizi": 4
+}

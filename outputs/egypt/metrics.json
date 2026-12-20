@@ -1,0 +1,15 @@
+{
+  "token_f1": null,
+  "sentiment_f1": 0.6611155265099092,
+  "seconds": 0.8280000000086147,
+  "shared_encoding_seconds": 12.0,
+  "training": {
+    "validation_f1": 0.7535540100583994,
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "seconds": 33.73399999999674
+  }
+}
