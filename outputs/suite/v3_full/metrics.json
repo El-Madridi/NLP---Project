@@ -1,0 +1,1 @@
+{"setting": "v3_full", "task": "joint", "lr": 2e-05, "sent_weight": 1, "best_val_loss": 0.7904296131857507, "token_f1": 0.9125169667955048, "sentiment_f1": 0.5449270307062628, "seconds": 44.10999999998603, "shared_encoding_seconds": 23.875}

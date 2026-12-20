@@ -1,0 +1,31 @@
+{
+  "signature": {
+    "config": [
+      "v2",
+      "half",
+      "joint",
+      true,
+      2e-05,
+      0.5
+    ],
+    "inputs": {
+      "suite.py": "9179868888aec2dc3d727264d7cd42399ec08c9c2dc182172390ee06685d9b9d",
+      "models.py": "0c7ca41dfb01ca7c6659a2f03f52b93ca5a1121cf85657ba2e3a0553058f4df1",
+      "data_utils.py": "cfd5528764f68a6349435a41781dc1675dc281223511e5551293fe4a2385db06",
+      "normalization.py": "b59081b5b5d5b3738750154deab64f0f502ef77283a5fe96a1c37eb8c862322a",
+      "franco.py": "3111dad417eb5e9cab201cb9b90b546d42fe71b822d52bc29791476437ab775b",
+      "train_top.py": "30256b85d3e3098aef6051ee1cb4298fe935cfe2b8a07f2f9638bcf2b74f30fb",
+      "train.py": "c845c41ff7107f39ce1e47f75db552e23c4978b46dbf9b731819a32d42b3900a",
+      "data/real.jsonl": "f4977c0c8f807aba5af8092c1b8d224f20773d0e527edb20ccfb793d1ebee1dc",
+      "data/manifests/weights.json": "75d5a4f9a692288d28250c73e65157ab03b331a6c41f9a51f4bcd4ca02c8eb2f",
+      "notebooks/setup/requirements-lock.txt": "9a9490d719ee086d697d4d4bf1e525deb985d4c8a8bc1f03bb9836a5f21cd521"
+    }
+  },
+  "outputs": {
+    "outputs\\suite\\half\\metrics.json": "f57aa88744f5d816f695097fde77689302c36b4b6227355e36911530b8b63b18",
+    "outputs\\suite\\half\\joint.pt": "7a9d2fc7f6632151daec7d917364d4c847a10486afa9e8a7f5baed3a55dd5cb2",
+    "outputs\\suite\\half\\joint_history.json": "978d623dce4fae58bb8fdf741707a9f3d36d701c56201e26b2d057ca054ad235",
+    "outputs\\suite\\half\\joint_predictions.json": "8efb1dd4e582b3523e0507ea4bcb1223f3f4a29d20d387a34083769ff39496b6",
+    "outputs\\suite\\half\\joint_objectives.csv": "939a1e0b0fe3bd80897bdcabd5a7c481466d65919c332e8e77dc098e34ae3f34"
+  }
+}

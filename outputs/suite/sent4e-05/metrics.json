@@ -1,0 +1,1 @@
+{"setting": "sent4e-05", "task": "sent", "lr": 4e-05, "sent_weight": 1, "best_val_loss": 0.5706231092768638, "token_f1": null, "sentiment_f1": 0.5700383040245961, "seconds": 28.375, "shared_encoding_seconds": 21.51600000000326}

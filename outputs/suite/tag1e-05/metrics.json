@@ -1,0 +1,1 @@
+{"setting": "tag1e-05", "task": "tag", "lr": 1e-05, "sent_weight": 1, "best_val_loss": 0.18357392419518562, "token_f1": 0.916208316610831, "sentiment_f1": null, "seconds": 12.60999999998603, "shared_encoding_seconds": 21.51600000000326}
