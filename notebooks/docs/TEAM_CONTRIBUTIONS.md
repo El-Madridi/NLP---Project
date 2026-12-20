@@ -1,12 +1,12 @@
 # Team record
-Incomplete until each person confirms their own work. Replace blank entries with actual contributions and evidence. Omit the optional row for a four-person team.
+Incomplete until each person confirms their own work. Replace blank entries with actual contributions and evidence. The roster is supplied by the team. No contribution is assumed.
 
 | Member | Implementation | Experiment | Evaluation | Documentation | Evidence and review |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 if applicable | | | | | |
+| عبدالرحمن | | | | | |
+| شهد | | | | | |
+| لؤي | | | | | |
+| وسيل | | | | | |
+| يوسف | | | | | |
 
 Every member should demonstrate a live example, explain masking and subword alignment, identify a failure and defend one comparison using the same data split.

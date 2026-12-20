@@ -8,7 +8,7 @@ import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parent
-BOOKS = sorted((ROOT / "notebooks").glob("0[12345]_*.ipynb"))
+BOOKS = sorted((ROOT / "notebooks").glob("0[1234567]_*.ipynb"))
 SOURCES = {}
 ORIGINS = {}
 for book in BOOKS:
@@ -61,8 +61,8 @@ def command_args(args):
 
 
 def check_modules():
-    if len(BOOKS) != 5 or not SOURCES:
-        raise RuntimeError("Expected the five project notebooks")
+    if len(BOOKS) != 7 or not SOURCES:
+        raise RuntimeError("Expected seven implementation notebooks")
     for name in SOURCES:
         NotebookLoader().get_code(name)
     print("Compiled", len(SOURCES), "modules from", len(BOOKS), "notebooks")
@@ -72,7 +72,7 @@ def launch(args):
     import subprocess
     import webbrowser
     python = ROOT / ".venv311/Scripts/python.exe"
-    if not python.exists() or Path(sys.executable).resolve() == python.resolve():
+    if not python.exists() or sys.prefix != sys.base_prefix or Path(sys.executable).resolve() == python.resolve():
         python = Path(sys.executable)
     if "--demo" not in args and (python != Path(sys.executable) or all(
             importlib.util.find_spec(m) for m in ("streamlit", "torch", "pandas", "sklearn", "transformers"))):
@@ -92,7 +92,7 @@ def dispatch():
     os.chdir(ROOT)
     sys.dont_write_bytecode = True
     args = sys.argv[1:]
-    if "streamlit" not in sys.modules and Path(sys.executable).resolve() != (ROOT / ".venv311/Scripts/python.exe").resolve() and (ROOT / ".venv311/Scripts/python.exe").exists():
+    if "streamlit" not in sys.modules and sys.prefix == sys.base_prefix and Path(sys.executable).resolve() != (ROOT / ".venv311/Scripts/python.exe").resolve() and (ROOT / ".venv311/Scripts/python.exe").exists():
         import subprocess
         raise SystemExit(subprocess.call([str(ROOT / ".venv311/Scripts/python.exe"), "-B", str(ROOT / "app.py"), *args]))
     if args[:1] == ["--check"]:
@@ -104,8 +104,20 @@ def dispatch():
     elif args[:1] == ["--run"]:
         if len(args) < 2 or not args[1].isidentifier() or args[1] not in SOURCES:
             raise SystemExit("Use app.py --run MODULE [arguments]")
-        sys.argv = args[1:]
-        runpy.run_module(args[1], run_name="__main__", alter_sys=True)
+        module = args[1]
+        module_args = args[2:]
+        if module == "benchmark_live":
+            os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+        if module == "suite":
+            modes = {"--resume": "resume", "--force-retrain": "force"}
+            selected = [modes[a] for a in module_args if a in modes]
+            module_args = [a for a in module_args if a not in modes]
+            if len(selected) > 1 or len(module_args) > 1 or any(
+                    a not in {"v3", "v2", "True", "False"} for a in module_args):
+                raise SystemExit("Use app.py --run suite [--resume | --force-retrain] [v3 | v2 | True | False]")
+            os.environ["TRAIN_MODE"] = selected[0] if selected else os.environ.get("TRAIN_MODE", "resume")
+        sys.argv = [module, *module_args]
+        runpy.run_module(module, run_name="__main__", alter_sys=True)
     elif "--ui" not in args and "streamlit" not in sys.modules:
         launch(args)
     elif "--annotation" in args:
@@ -195,6 +207,32 @@ footer{visibility:hidden}
 .st-key-examples button{min-height:4rem;padding:.25rem}
 .st-key-examples button p{font-size:.8rem;line-height:1.25}
 }
+
+:root{--accent:#0f766e;--accent-2:#0b5f58}
+[data-testid="stHeaderActionElements"]{display:none}
+[data-testid="stSidebar"]{border-right:1px solid var(--line)}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-top:1.4rem}
+[data-testid="stBaseButton-primary"],button[kind="primary"]{background:var(--accent);border:1px solid var(--accent);
+  color:#fff;font-weight:650;border-radius:8px}
+[data-testid="stBaseButton-primary"]:hover,button[kind="primary"]:hover{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+[data-testid="stBaseButton-primary"]:disabled,button[kind="primary"]:disabled{opacity:.4}
+[data-testid="stBaseButton-secondary"],button[kind="secondary"]{border:1px solid var(--line);border-radius:8px}
+.stTextArea textarea,.stTextInput input{border-radius:10px}
+[data-testid="stExpander"]{border:1px solid var(--line);border-radius:10px;background:transparent;margin-bottom:.4rem}
+[data-testid="stExpander"] summary{font-weight:600}
+[data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+[data-testid="stAlert"]{border-radius:10px}
+.stTabs [data-baseweb="tab-list"]{gap:4px;border-bottom:1px solid var(--line)}
+.stTabs [data-baseweb="tab"]{font-weight:600;padding:8px 16px}
+[data-testid="stCaptionContainer"]{line-height:1.5}
+h2,h3{letter-spacing:-.01em;font-weight:700}
+.cs-h{display:flex;align-items:center;gap:9px;margin:14px 0 10px}
+.cs-h::before{content:"";width:4px;height:1.05em;border-radius:2px;background:var(--accent)}
+.cs-h.sub{font-size:1rem;margin:10px 0 6px}
+.cs-page{padding:2px 0 16px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.cs-page-title{font-size:1.9rem;font-weight:750;letter-spacing:-.02em;line-height:1.15}
+.cs-page-sub{font-size:.98rem;opacity:.72;margin-top:6px;max-width:44em;line-height:1.55}
+.cs-side-meta{font-size:.8rem;opacity:.65}
 """
 
 
@@ -288,13 +326,28 @@ def _panel(st, pd, r, SENT):
             )
 
 
+PAGES = {
+    "App assistant": "Ask about running the app, the models or the results. Answers come from the local guide and show their sources.",
+    "Research": "Evaluation tables, robustness studies and error analysis behind the project.",
+    "Team annotation": "Collect, label and compare the team sample that is used as an independent test set.",
+}
+
+
+def _page_header(st, title):
+    st.markdown(
+        '<div class="cs-page"><div class="cs-page-title">' + html.escape(title) + "</div>"
+        '<div class="cs-page-sub">' + html.escape(PAGES.get(title, "")) + "</div></div>",
+        unsafe_allow_html=True,
+    )
+
+
 def _hero(st):
     demo = _token_strip(["el", "movie", "كانت", "gamda", "gedan"], ["AR", "EN", "AR", "AR", "AR"], {1, 2})
     st.markdown(
         '<div class="cs-hero"><div class="cs-hero-text"><div class="cs-title">CodeSwitch AI</div>'
         '<div class="cs-sub">Tag every word as Arabic or English, normalize Franco spelling, and read the '
         "sentiment of social media text that mixes languages and scripts.</div></div>"
-        f'<div class="cs-demo"><div class="cs-demo-cap">EXAMPLE · Illustrative labels only</div>{demo}</div></div>',
+        f'<div class="cs-demo"><div class="cs-demo-cap">Example annotation (illustrative labels only)</div>{demo}</div></div>',
         unsafe_allow_html=True,
     )
 
@@ -407,7 +460,9 @@ def render():
         st.caption(f"{len(rows)} rows analyzed with {d.model.nunique()} model(s).")
         st.bar_chart(d.groupby(["model", "sentiment"]).size().unstack(fill_value=0))
     with st.expander("All results table", expanded=len(rows) > 1):
-        st.dataframe(d[["row", "model", "device", "sentiment", *SENT, "ms", "truncated"]], hide_index=True)
+        summary = d[["row", "model", "device", "sentiment", *SENT, "ms", "truncated"]].copy()
+        summary["model"] = summary.model.map(NAMES)
+        st.dataframe(summary, hide_index=True)
         st.caption("Milliseconds per row exclude model loading. Scores are uncalibrated. Up to 100 tokens and 256 XLM-R pieces.")
         safe = d.copy()
         safe["normalized"] = safe.normalized.map(lambda x: "'" + x if x.startswith(("=", "+", "-", "@")) else x)
@@ -448,22 +503,32 @@ def render_assistant():
     from rag import answer, contextual, re
     import streamlit as st
 
-    st.subheader("مساعد التطبيق / App assistant")
+    st.markdown('<div class="cs-h">Ask the assistant</div>', unsafe_allow_html=True)
     st.caption(
-        "Local Qwen 2.5 · APP_HELP.md · TF-IDF + multilingual E5 (when installed)"
+        "Runs locally with Qwen 2.5, TF-IDF and multilingual E5 (when installed) over APP_HELP.md."
     )
     for role, text in st.session_state.get("history", []):
         st.chat_message(role).write(text)
-    compose = st.checkbox("Qwen synthesis • verify against evidence (slower)")
-    with st.form("assistant", clear_on_submit=True):
-        q = st.text_input("اسأل عن التشغيل، الموديلات أو النتائج", max_chars=300)
-        submitted = st.form_submit_button("Ask / اسأل")
+    opt_left, opt_right = st.columns(2, gap="large")
+    with opt_left:
+        retrieval = st.selectbox("Retrieval method", ["hybrid", "tfidf", "semantic"],
+                                 format_func={"hybrid": "Hybrid (recommended)", "tfidf": "TF-IDF", "semantic": "Semantic E5"}.get)
+    with opt_right:
+        st.write("")
+        compose = st.checkbox("Qwen synthesis and evidence check (slower)")
+    q = st.text_input("Ask about running the app, the models or the results", max_chars=300, key="assistant_query",
+                      placeholder="Example: How do I compare two models?")
+    submitted = st.button("Ask", key="ask_assistant", type="primary")
     if submitted and q.strip():
         st.chat_message("user").write(q)
         with st.spinner("Searching the local guide…"):
-            reply, hits, status = answer(
-                contextual(q, st.session_state.get("topic", "")), compose
-            )
+            try:
+                reply, hits, status = answer(
+                    contextual(q, st.session_state.get("topic", "")), compose, method=retrieval
+                )
+            except (FileNotFoundError, OSError, ValueError) as exc:
+                st.error(f"Assistant unavailable: {exc}. Verify the local E5 and Qwen model files.")
+                return
             st.session_state["topic"] = (
                 hits[0][0]["title"].split(" / ")[int(bool(re.search("[ء-ي]", q)))]
                 if hits
@@ -473,8 +538,8 @@ def render_assistant():
         st.session_state["history"] = (
             st.session_state.get("history", []) + [("user", q), ("assistant", reply)]
         )[-12:]
-        st.caption(status)
-        with st.expander("Retrieved sources / المصادر المسترجعة", expanded=True):
+        st.caption(f"Retrieval: {retrieval}. {status}")
+        with st.expander("Retrieved sources", expanded=True):
             for entry, score in hits:
                 st.write("APP_HELP.md — " + entry["title"] + f" ({score:.3f})")
                 st.write(entry["ar"] if re.search("[ء-ي]", q) else entry["en"])
@@ -486,9 +551,10 @@ def render_annotation():
     import pandas as pd
 
     st.set_page_config(page_title="Team annotation", layout="wide")
-    st.title("تصنيف عينة الفريق")
+    st.markdown("<style>" + CSS + "</style>", unsafe_allow_html=True)
+    _page_header(st, "Team annotation")
     mode = st.radio(
-        "المرحلة", ["تجميع", "تصنيف", "مقارنة", "مسودة آلية"], horizontal=True
+        "Stage", ["Collect", "Label", "Compare", "AI draft"], horizontal=True
     )
     folder = Path("data/team")
     folder.mkdir(parents=True, exist_ok=True)
@@ -512,19 +578,19 @@ def render_annotation():
         tmp.write_bytes(export(rows))
         tmp.replace(p)
 
-    if mode == "مسودة آلية":
-        st.warning("اقتراحات آلية للمراجعة فقط. أكمل التصنيف المستقل قبل فتح المسودة.")
+    if mode == "AI draft":
+        st.warning("Automatic suggestions for review only. Finish your independent labeling before opening the draft.")
         draft = read(folder / "AI_DRAFT.jsonl")
         if not draft:
-            st.info("لم يتم تحميل المسودة")
+            st.info("The draft has not been loaded.")
             st.stop()
-        st.write("عدد العينات", len(draft))
+        st.write("Number of samples", len(draft))
         st.write(dict(Counter(a["sentiment"] for a in draft)))
         by_id = {r["sample_id"]: r for r in draft}
-        sid = st.selectbox("رقم العينة", list(by_id))
+        sid = st.selectbox("Sample ID", list(by_id))
         rec = by_id[sid]
         st.write(rec["text"])
-        st.write("التصنيف المقترح", rec["sentiment"])
+        st.write("Suggested label", rec["sentiment"])
         st.dataframe(
             pd.DataFrame(
                 {field: rec[field] for field in ["tokens", "normalized", "tags"]}
@@ -532,18 +598,18 @@ def render_annotation():
             hide_index=True,
         )
         st.caption(rec["source_ref"])
-        st.download_button("تنزيل المسودة الآلية", export(draft), "AI_DRAFT.jsonl")
+        st.download_button("Download AI draft", export(draft), "AI_DRAFT.jsonl")
         st.stop()
-    if mode == "تجميع":
+    if mode == "Collect":
         st.caption(
-            "نصوص عامة مسموح استخدامها. احذف الأسماء الشخصية والحسابات والأرقام الخاصة قبل الحفظ."
+            "Use public text only. Remove personal names, handles and private numbers before saving."
         )
         with st.form("new", clear_on_submit=False):
-            ref = st.text_input("كود المصدر الداخلي")
-            text = st.text_area("تعليق واحد")
-            if st.form_submit_button("حفظ العينة"):
+            ref = st.text_input("Internal source code")
+            text = st.text_area("One comment")
+            if st.form_submit_button("Save sample"):
                 if re.search(r"@|https?://|\d{7,}", text):
-                    st.error("راجع الخصوصية واحذف المعرفات والروابط")
+                    st.error("Check privacy: remove identifiers and links.")
                     st.stop()
                 row = dict(
                     sample_id=f"S{len(samples)+1:04}",
@@ -555,31 +621,31 @@ def render_annotation():
                 samples.append(row)
                 save(path, samples)
                 st.success(row["sample_id"])
-        st.write("عدد العينات", len(samples))
+        st.write("Number of samples", len(samples))
         if samples:
             st.download_button(
-                "تنزيل العينة بدون إجابات", export(samples), "samples.jsonl"
+                "Download samples without labels", export(samples), "samples.jsonl"
             )
-    elif mode == "تصنيف":
-        upload = st.file_uploader("ملف العينات لو بتشتغل من جهاز مختلف", type="jsonl")
+    elif mode == "Label":
+        upload = st.file_uploader("Samples file (if you work from a different machine)", type="jsonl")
         if upload:
             samples = [
                 json.loads(x) for x in upload.getvalue().splitlines() if x.strip()
             ]
             validate(samples)
         if any("tags" in row or "sentiment" in row for row in samples):
-            st.error("ارفع samples.jsonl بدون تصنيفات")
+            st.error("Upload samples.jsonl without labels.")
             st.stop()
         if not samples:
-            st.info("ابدأ بتجميع عينات أو ارفع ملف العينات")
+            st.info("Start by collecting samples, or upload the samples file.")
             st.stop()
         name = st.text_input(
-            "كود المصنّف بحروف إنجليزية وأرقام، أو FINAL بعد حسم الخلافات"
+            "Annotator code (English letters and digits), or FINAL after resolving disagreements"
         )
         if not re.fullmatch("[A-Za-z0-9_-]{1,32}", name):
             st.stop()
         if name.upper() == "AI_DRAFT":
-            st.error("اختر كود عضو مستقل")
+            st.error("Choose an independent member code.")
             st.stop()
         dest = folder / ("labels_" + name + ".jsonl")
         done = {r["sample_id"]: r for r in read(dest)}
@@ -587,9 +653,9 @@ def render_annotation():
         if any(
             k not in by_id or by_id[k]["tokens"] != r["tokens"] for k, r in done.items()
         ):
-            st.error("الكود مستخدم لعينة مختلفة")
+            st.error("This code is already used for a different sample set.")
             st.stop()
-        sid = st.selectbox("العينة", list(by_id))
+        sid = st.selectbox("Sample", list(by_id))
         row = by_id[sid]
         words = row["tokens"]
         prior = done.get(sid, {})
@@ -613,18 +679,18 @@ def render_annotation():
                 key=name + sid + "grid",
             )
             sent = st.radio(
-                "المشاعر",
+                "Sentiment",
                 SENT,
                 index=SENT.index(prior["sentiment"]) if prior else None,
                 horizontal=True,
                 key=name + sid + "sent",
             )
             dialect = st.text_input(
-                "اللهجة",
+                "Dialect",
                 value=prior.get("dialect", "unknown"),
                 key=name + sid + "dialect",
             )
-            if st.form_submit_button("حفظ التصنيف"):
+            if st.form_submit_button("Save labels"):
                 if (
                     not sent
                     or not edited.language.isin(TAGS).all()
@@ -632,7 +698,7 @@ def render_annotation():
                         isinstance(w, str) and w.strip() for w in edited.normalized
                     )
                 ):
-                    st.error("كمّل تصنيف الكلمات والمشاعر والتطبيع")
+                    st.error("Complete the word labels, sentiment and normalization.")
                 else:
                     done[sid] = dict(
                         row,
@@ -643,15 +709,15 @@ def render_annotation():
                         dialect=dialect,
                     )
                     save(dest, list(done.values()))
-                    st.success("تم الحفظ")
+                    st.success("Saved.")
         st.write(len(done), "/", len(samples))
         if len(done) == len(samples):
             st.download_button(
-                "تنزيل التصنيفات", export(list(done.values())), dest.name
+                "Download labels", export(list(done.values())), dest.name
             )
     else:
         files = st.file_uploader(
-            "ارفع ملفين من مصنّفين مختلفين", type="jsonl", accept_multiple_files=True
+            "Upload two files from different annotators", type="jsonl", accept_multiple_files=True
         )
         if len(files) == 2:
             scores, diff = compare(
@@ -661,11 +727,11 @@ def render_annotation():
                 ]
             )
             st.write("Cohen’s kappa", scores)
-            st.write("عدد الخلافات", len(diff))
+            st.write("Number of disagreements", len(diff))
             if diff:
                 st.dataframe(diff)
             st.download_button(
-                "تنزيل نتيجة المقارنة",
+                "Download comparison result",
                 json.dumps(
                     dict(kappa=scores, differences=diff), ensure_ascii=False
                 ).encode(),
@@ -697,13 +763,10 @@ def main():
     if section != "Analyze":
         st.session_state.pop("results", None)
     st.sidebar.divider()
-    st.sidebar.caption("Neural models · " + (torch.cuda.get_device_name(0) + " (CUDA)" if torch.cuda.is_available() else "CPU"))
-    st.sidebar.caption("TF-IDF · CPU")
+    st.sidebar.caption("Neural models: " + (torch.cuda.get_device_name(0) + " (CUDA)" if torch.cuda.is_available() else "CPU"))
+    st.sidebar.caption("TF-IDF: CPU")
     if section != "Analyze":
-        st.markdown(
-            '<div class="cs-title" style="font-size:1.7rem;margin-bottom:14px">' + section + "</div>",
-            unsafe_allow_html=True,
-        )
+        _page_header(st, section)
     if section == "App assistant":
         render_assistant()
         st.stop()
@@ -720,7 +783,7 @@ def main():
             with st.expander("Where do the models fail?"):
                 st.caption("Switches use reference tags. Sentence boundaries and dialect cues are estimates. Small groups have fewer than 30 examples.")
                 for task in ("tokens", "sentiment"):
-                    st.write(task.title())
+                    st.markdown('<div class="cs-h sub">' + task.title() + " errors and examples</div>", unsafe_allow_html=True)
                     st.dataframe(pd.read_csv(results / (task+"_errors.csv")).round(4),hide_index=True)
                     st.dataframe(pd.read_csv(results / (task+"_examples.csv")),hide_index=True)
         st.subheader("Sentiment robustness")
@@ -738,7 +801,7 @@ def main():
             ]:
                 path = Path("outputs", file + ".csv")
                 if path.exists():
-                    st.write(file)
+                    st.markdown('<div class="cs-h sub">' + file.replace("_", " ").replace("/", " / ").capitalize() + "</div>", unsafe_allow_html=True)
                     st.dataframe(pd.read_csv(path), hide_index=True)
             st.caption(
                 "Paired bootstrap intervals refer to macro-F1. McNemar tests classification correctness. Timing varies by machine."
@@ -788,7 +851,7 @@ def main():
         for filename in ("robustness", "sentiment_dialects", "switch_errors"):
             file = root / (filename + ".csv")
             if file.exists():
-                st.write(filename)
+                st.markdown('<div class="cs-h sub">' + filename.replace("_", " ").capitalize() + "</div>", unsafe_allow_html=True)
                 st.dataframe(pd.read_csv(file), hide_index=True)
         st.caption(
             "TUNIZI has positive and negative references only. Neutral predictions count as misses. Egyptian cues and punctuation boundaries are estimates."

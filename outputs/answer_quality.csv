@@ -1,47 +1,47 @@
 split,question,cosine,covers_reference,grounded
-development,ازاي اشغل التطبيق,0.9999999403953552,True,True
-development,How do I launch the app?,1.0000001192092896,True,True
+development,ازاي اشغل التطبيق,1.0,True,True
+development,How do I launch the app?,1.0,True,True
 development,    ازاي اقارن الموديلات,0.9999998807907104,True,True
 development,How do I compare models?,1.0,True,True
 development,    رموز اللغة معناها إيه,1.0,True,True
-development,What does OTHER mean?,0.9999999403953552,True,True
-development,    يعني ايه مشاعر محايدة,0.9999999403953552,True,True
-development,Which sentiment classes exist?,0.9999999403953552,True,True
+development,What does OTHER mean?,1.0,True,True
+development,    يعني ايه مشاعر محايدة,1.0000001192092896,True,True
+development,Which sentiment classes exist?,1.0,True,True
 development,    هل الثقة احتمال دقيق,1.0,True,True
-development,Are confidence scores calibrated?,1.0,True,True
-development,    ازاي احول الفرانكو,1.0000001192092896,True,True
-development,How does Franco normalization work?,1.0,True,True
-development,    حدود الطول كام كلمة,1.0,True,True
-development,What is the token limit?,0.9999998807907104,True,True
-development,    يعني ايه التدريب المشترك,0.9874730110168457,True,True
-development,What is joint learning?,0.9932180643081665,True,True
-development,    ايه افضل موديل للمشاعر,0.9999999403953552,True,True
+development,Are confidence scores calibrated?,1.000000238418579,True,True
+development,    ازاي احول الفرانكو,1.0,True,True
+development,How does Franco normalization work?,0.9999998211860657,True,True
+development,    حدود الطول كام كلمة,0.9999998807907104,True,True
+development,What is the token limit?,1.0000001192092896,True,True
+development,    يعني ايه التدريب المشترك,0.9874730706214905,True,True
+development,What is joint learning?,0.9932181239128113,True,True
+development,    ايه افضل موديل للمشاعر,1.0,True,True
 development,Best sentiment performance?,1.0,True,True
 development,    ازاي نصنف العينة,1.0,True,True
-development,How do team members annotate?,0.9999999403953552,True,True
-development,    مصادر البيانات ايه,0.9999999403953552,True,True
-development,Which datasets are used?,0.9963644742965698,True,True
-development,    ايه تجربة البحث,0.9999998807907104,True,True
-development,What is the research experiment?,0.9999998807907104,True,True
-development,    نتائج اختبار اللهجة التونسية,1.0,True,True
-development,How did TUNIZI perform?,1.0,True,True
-development,    نتائج تجربة التبديل,1.0000001192092896,True,True
+development,How do team members annotate?,0.9999998807907104,True,True
+development,    مصادر البيانات ايه,1.0,True,True
+development,Which datasets are used?,0.9963645935058594,True,True
+development,    ايه تجربة البحث,1.0,True,True
+development,What is the research experiment?,0.9999999403953552,True,True
+development,    نتائج اختبار اللهجة التونسية,0.9999998807907104,True,True
+development,How did TUNIZI perform?,0.9999999403953552,True,True
+development,    نتائج تجربة التبديل,1.0,True,True
 development,What are the switching study results?,0.9999998807907104,True,True
 development,    إعدادات التدريب للنسخة الثانية,1.0000001192092896,True,True
 development,What learning rate was selected for V2?,0.9999998807907104,True,True
-development,وطريقته تطبيع الفرانكو,1.0000001192092896,True,True
-development,and how Franco,1.0,True,True
-additional,What format should my CSV upload use?,0.9982532262802124,True,True
-additional,هل ممكن رفع ملف TXT؟,1.0,True,True
-additional,What model handles Egyptian comments?,1.0,True,True
-additional,محتاج اعرف تدريب طبقتين,0.9999999403953552,True,True
-additional,What do token colors and arrows indicate?,1.0,True,True
-additional,متى استخدم FINAL في تقييم الاتفاق؟,0.9999998807907104,True,True
-additional,Which languages do AR and EN denote?,0.9999999403953552,True,True
-additional,How many subword tokens fit?,0.9902278184890747,True,True
+development,وطريقته تطبيع الفرانكو,1.0,True,True
+development,and how Franco,0.9999998211860657,True,True
+additional,What format should my CSV upload use?,0.9982532858848572,True,True
+additional,هل ممكن رفع ملف TXT؟,1.0000001192092896,True,True
+additional,What model handles Egyptian comments?,0.9999999403953552,True,True
+additional,محتاج اعرف تدريب طبقتين,1.0,True,True
+additional,What do token colors and arrows indicate?,1.0000001192092896,True,True
+additional,متى استخدم FINAL في تقييم الاتفاق؟,1.0000001192092896,True,True
+additional,Which languages do AR and EN denote?,1.0,True,True
+additional,How many subword tokens fit?,0.9902277588844299,True,True
 additional,ليه الثقة مش مضمونة؟,1.0,True,True
-additional,Does Franco support numbers in spellings?,1.0,True,True
+additional,Does Franco support numbers in spellings?,0.9999998211860657,True,True
 additional,What datasets are used? How does Franco normalization work?,0.9984508156776428,True,True
-additional,كيف اشغل التطبيق؟ ازاي اقارن الموديلات؟,1.0000001192092896,True,True
-additional,Which files hold final agreement decisions?,1.0,True,True
-additional,How are two layers chosen?,1.0,True,True
+additional,كيف اشغل التطبيق؟ ازاي اقارن الموديلات؟,0.9999998211860657,True,True
+additional,Which files hold final agreement decisions?,0.9999998807907104,True,True
+additional,How are two layers chosen?,0.9999999403953552,True,True

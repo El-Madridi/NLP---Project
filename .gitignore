@@ -12,3 +12,9 @@ data/team_ready/AI_DRAFT.jsonl
 data/team_review/AI_DRAFT.jsonl
 data/team_ready/AI_DRAFT.jsonl
 data/team_review/AI_DRAFT.jsonl
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
