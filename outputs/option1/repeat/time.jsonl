@@ -1,0 +1,4 @@
+{"stage": "scratch", "seconds": 50.76470320002409, "device": "cuda", "peak_allocated_MiB": 196.69384765625}
+{"stage": "shared_prefix", "seconds": 25.842248899978586, "device": "cuda", "peak_allocated_MiB": 1427.97509765625}
+{"stage": "separate", "seconds": 38.694393199984916, "device": "cuda", "peak_allocated_MiB": 356.24267578125}
+{"stage": "multi", "seconds": 45.62861860002158, "device": "cuda", "peak_allocated_MiB": 356.05078125}

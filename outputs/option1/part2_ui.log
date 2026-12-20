@@ -1,0 +1,3 @@
+2026-12-20 01:47:45.177 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+['Scratch Transformer', 'Separate XLM-R', 'Joint XLM-R', 'TF-IDF + Logistic Regression', 'BiLSTM + Unicode CNN', 'XLM-R v3 · experimental', 'Adjusted', 'XLM-R v2', 'Two layers', 'EESA · sentiment only']
+PASS UI

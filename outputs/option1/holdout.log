@@ -1,0 +1,5 @@
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+top1              1.0
+required_facts    1.0
+grounded          1.0
+dtype: float64

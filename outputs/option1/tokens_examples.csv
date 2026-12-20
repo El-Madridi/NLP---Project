@@ -1,0 +1,34 @@
+model,row,position,reference,prediction,correct,script,dialect,switch,direction,before_switch,previous_index,context,word
+scratch,0,0,AR,AR,True,Franco,Egyptian cues (estimated),none,none,False,,ana law nomy mt3dlsh habd2 aroh elgam3a tany men elsana el gaya t2reban kda,ana
+scratch,0,1,AR,AR,True,Franco,Egyptian cues (estimated),none,none,False,,ana law nomy mt3dlsh habd2 aroh elgam3a tany men elsana el gaya t2reban kda,law
+scratch,1,1,EN,AR,False,Latin/other,Unknown,within,AR→EN,False,0.0,sa7by photo station we ana m3rafsh ♥️🤪,photo
+scratch,1,2,EN,AR,False,Latin/other,Unknown,none,none,False,,sa7by photo station we ana m3rafsh ♥️🤪,station
+scratch,1,3,EN,AR,False,Latin/other,Unknown,none,none,True,,sa7by photo station we ana m3rafsh ♥️🤪,we
+scratch,1,4,AR,AR,True,Franco,Unknown,within,EN→AR,False,3.0,sa7by photo station we ana m3rafsh ♥️🤪,ana
+scratch,4,4,EN,AR,False,Latin/other,Unknown,within,AR→EN,True,3.0,yarab ana kan maly we mal el ta3leem,we
+scratch,4,5,AR,AR,True,Franco,Unknown,within,EN→AR,False,4.0,yarab ana kan maly we mal el ta3leem,mal
+scratch,38,26,EN,AR,False,Latin/other,Unknown,between,AR→EN,False,24.0,heya weslt le marhalet eni msh gaana bgd yaani wakla men sa3a maslan bas hayetlobo delivery fa mokhy beyoli lazm akol hata wana msh ga3ana .. why am i like this ..,why
+scratch,42,7,EN,EN,True,Latin/other,Unknown,between,AR→EN,False,5.0,"guys pray for tgeeb mgmoo3 helw . i’ve prayed for you today , insha’allah rabena hy2drkk tkhlsy w msh hydy3 ta3bk w hydeeki power tkhlsyy el fadel cause you deserve it . rabena m3aky ya albyy , always believe in yourself ❤️",i’ve
+scratch,42,32,AR,AR,True,Franco,Unknown,between,EN→AR,False,30.0,"guys pray for tgeeb mgmoo3 helw . i’ve prayed for you today , insha’allah rabena hy2drkk tkhlsy w msh hydy3 ta3bk w hydeeki power tkhlsyy el fadel cause you deserve it . rabena m3aky ya albyy , always believe in yourself ❤️",rabena
+scratch,54,18,EN,AR,False,Latin/other,Unknown,between,AR→EN,False,14.0,طبيعى يعنى كل الكوارث تحصل وانا working from home . ١ - نت البيت يفصل . ٢ - blue screen of death . ٣ - ال لاب يموت فجأة .,blue
+separate,0,0,AR,AR,True,Franco,Egyptian cues (estimated),none,none,False,,ana law nomy mt3dlsh habd2 aroh elgam3a tany men elsana el gaya t2reban kda,ana
+separate,0,1,AR,AR,True,Franco,Egyptian cues (estimated),none,none,False,,ana law nomy mt3dlsh habd2 aroh elgam3a tany men elsana el gaya t2reban kda,law
+separate,1,1,EN,EN,True,Latin/other,Unknown,within,AR→EN,False,0.0,sa7by photo station we ana m3rafsh ♥️🤪,photo
+separate,1,4,AR,AR,True,Franco,Unknown,within,EN→AR,False,3.0,sa7by photo station we ana m3rafsh ♥️🤪,ana
+separate,2,0,AR,OTHER,False,Franco,Egyptian cues (estimated),none,none,False,,haha ana fahma ... bs 3ash walahy leky ha2 brag zay manty 3ayza 😁,haha
+separate,4,4,EN,AR,False,Latin/other,Unknown,within,AR→EN,True,3.0,yarab ana kan maly we mal el ta3leem,we
+separate,9,2,EN,AR,False,Latin/other,Unknown,within,AR→EN,True,1.0,hwa el acc ethkr wla eh 😂😂😂👅,acc
+separate,12,6,AR,EN,False,Franco,Unknown,none,none,False,,😺✏— 3lshan bthbeeh gdn w msh damna wgodo lw damna hobo leeky kan ahsask b'era hay2l hathsy wa2tha n hwa lya w bayhb …,damna
+separate,38,26,EN,EN,True,Latin/other,Unknown,between,AR→EN,False,24.0,heya weslt le marhalet eni msh gaana bgd yaani wakla men sa3a maslan bas hayetlobo delivery fa mokhy beyoli lazm akol hata wana msh ga3ana .. why am i like this ..,why
+separate,42,7,EN,EN,True,Latin/other,Unknown,between,AR→EN,False,5.0,"guys pray for tgeeb mgmoo3 helw . i’ve prayed for you today , insha’allah rabena hy2drkk tkhlsy w msh hydy3 ta3bk w hydeeki power tkhlsyy el fadel cause you deserve it . rabena m3aky ya albyy , always believe in yourself ❤️",i’ve
+multi,0,0,AR,AR,True,Franco,Egyptian cues (estimated),none,none,False,,ana law nomy mt3dlsh habd2 aroh elgam3a tany men elsana el gaya t2reban kda,ana
+multi,0,1,AR,AR,True,Franco,Egyptian cues (estimated),none,none,False,,ana law nomy mt3dlsh habd2 aroh elgam3a tany men elsana el gaya t2reban kda,law
+multi,1,1,EN,EN,True,Latin/other,Unknown,within,AR→EN,False,0.0,sa7by photo station we ana m3rafsh ♥️🤪,photo
+multi,1,4,AR,AR,True,Franco,Unknown,within,EN→AR,False,3.0,sa7by photo station we ana m3rafsh ♥️🤪,ana
+multi,2,0,AR,OTHER,False,Franco,Egyptian cues (estimated),none,none,False,,haha ana fahma ... bs 3ash walahy leky ha2 brag zay manty 3ayza 😁,haha
+multi,4,4,EN,AR,False,Latin/other,Unknown,within,AR→EN,True,3.0,yarab ana kan maly we mal el ta3leem,we
+multi,9,2,EN,AR,False,Latin/other,Unknown,within,AR→EN,True,1.0,hwa el acc ethkr wla eh 😂😂😂👅,acc
+multi,12,6,AR,EN,False,Franco,Unknown,none,none,False,,😺✏— 3lshan bthbeeh gdn w msh damna wgodo lw damna hobo leeky kan ahsask b'era hay2l hathsy wa2tha n hwa lya w bayhb …,damna
+multi,38,26,EN,EN,True,Latin/other,Unknown,between,AR→EN,False,24.0,heya weslt le marhalet eni msh gaana bgd yaani wakla men sa3a maslan bas hayetlobo delivery fa mokhy beyoli lazm akol hata wana msh ga3ana .. why am i like this ..,why
+multi,42,7,EN,EN,True,Latin/other,Unknown,between,AR→EN,False,5.0,"guys pray for tgeeb mgmoo3 helw . i’ve prayed for you today , insha’allah rabena hy2drkk tkhlsy w msh hydy3 ta3bk w hydeeki power tkhlsyy el fadel cause you deserve it . rabena m3aky ya albyy , always believe in yourself ❤️",i’ve
+multi,169,15,EN,AR,False,Arabic,Unknown,between,AR→EN,False,13.0,هو بس عندي سؤال محدش معترض علي ان يبقا فيه كويز ين يوم الاربعاء ؟ كويز signals و كويز concepts و evalution haskell ؟!,كويز

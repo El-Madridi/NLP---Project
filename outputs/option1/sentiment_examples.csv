@@ -1,0 +1,13 @@
+model,row,dialect,correct,reference,prediction,context
+scratch,355,Unknown,False,positive,neutral,# الفيفا يشيد بملعب # الجوهره ويصفه بثاني افضل ملعب بالعالم وارامكو أذهلت # بلاتر # افتتاح_ملعب_الملك_عبدالله
+scratch,356,Unknown,False,positive,neutral,قصة العجوز الحكيم و محرك السفينة رااائعة
+scratch,392,Unknown,True,positive,positive,شكرا كلامك كان رائعا
+scratch,520,Unknown,True,negative,negative,أيها الاخوان في أية من القران وفي أى حديث شريف تعلمتم ان المبنى المصنوع من الحجر يكون الدفاع عنه بقتل الناس بالرصاص الحي على أى ملة انتم
+separate,355,Unknown,False,positive,neutral,# الفيفا يشيد بملعب # الجوهره ويصفه بثاني افضل ملعب بالعالم وارامكو أذهلت # بلاتر # افتتاح_ملعب_الملك_عبدالله
+separate,356,Unknown,False,positive,neutral,قصة العجوز الحكيم و محرك السفينة رااائعة
+separate,365,Unknown,True,positive,positive,إن ذكر الرحمن ي ُ ذهب الأحزان # أحبك_ربي
+separate,372,Unknown,True,positive,positive,انت الوحيد اللي قلبي يبتسم لحكيك من جماله
+multi,355,Unknown,False,positive,neutral,# الفيفا يشيد بملعب # الجوهره ويصفه بثاني افضل ملعب بالعالم وارامكو أذهلت # بلاتر # افتتاح_ملعب_الملك_عبدالله
+multi,356,Unknown,False,positive,neutral,قصة العجوز الحكيم و محرك السفينة رااائعة
+multi,360,Unknown,True,positive,positive,اسماء شهداء الثورة # المجد_للشهداء # ريتويت كتير جدا بقى
+multi,375,Unknown,True,positive,positive,الف مبرررروك للعالمي ولجماهيرهـ # النصر_الهلال

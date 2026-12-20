@@ -1,0 +1,35 @@
+test_data (test_project.Checks.test_data) ... ok
+test_features (test_project.Checks.test_features) ... ok
+test_masks (test_project.Checks.test_masks) ... ok
+test_merge (test_project.Checks.test_merge) ... ok
+test_team (test_phase.Tests.test_team) ... ok
+test_ui (test_phase.Tests.test_ui) ... 2026-12-20 01:11:19.553 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_agreement (test_balance.BalanceTests.test_agreement) ... ok
+test_no_leakage (test_balance.BalanceTests.test_no_leakage) ... ok
+test_ui (test_balance.BalanceTests.test_ui) ... 2026-12-20 01:11:21.664 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_external (test_research.ResearchTests.test_external) ... ok
+test_perturb (test_research.ResearchTests.test_perturb) ... ok
+test_retrieval (test_research.ResearchTests.test_retrieval) ... ok
+test_study (test_research.ResearchTests.test_study) ... ok
+test_text (test_research.ResearchTests.test_text) ... ok
+test_transitions (test_research.ResearchTests.test_transitions) ... ok
+test_architecture (test_release.Release.test_architecture) ... ok
+test_attention (test_release.Release.test_attention) ... ok
+test_coverage (test_release.Release.test_coverage) ... ok
+test_labels (test_release.Release.test_labels) ... ok
+test_no_gold (test_release.Release.test_no_gold) ... ok
+test_parse (test_release.Release.test_parse) ... ok
+test_preview (test_release.Release.test_preview) ... ok
+test_linear_roundtrip (test_revision.Revision.test_linear_roundtrip) ... ok
+test_dashboard (test_revision.Revision.test_dashboard) ... 2026-12-20 01:11:25.894 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-20 01:11:25.931 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-20 01:11:25.974 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-20 01:11:26.188 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 8.209s
+
+OK

@@ -1,0 +1,12 @@
+{
+  "tag": {
+    "token_f1": 0.7555455110081192,
+    "sentiment_f1": null,
+    "seconds": 13.075096607208252
+  },
+  "sent": {
+    "token_f1": null,
+    "sentiment_f1": 0.3761155904955378,
+    "seconds": 36.454856157302856
+  }
+}

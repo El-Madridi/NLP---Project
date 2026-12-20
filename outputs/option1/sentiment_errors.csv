@@ -1,0 +1,7 @@
+model,axis,group,n,errors,accuracy,small_sample
+multi,dialect,Egyptian cues (estimated),114,53,0.5350877192982456,False
+multi,dialect,Unknown,1715,410,0.760932944606414,False
+scratch,dialect,Egyptian cues (estimated),114,46,0.5964912280701754,False
+scratch,dialect,Unknown,1715,456,0.7341107871720116,False
+separate,dialect,Egyptian cues (estimated),114,43,0.6228070175438597,False
+separate,dialect,Unknown,1715,399,0.7673469387755102,False

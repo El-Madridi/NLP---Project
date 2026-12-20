@@ -1,0 +1,77 @@
+[
+  {
+    "model": "scratch",
+    "tokens": [
+      "el",
+      "movie",
+      "كانت",
+      "gamda",
+      "gedan"
+    ],
+    "normalized": [
+      "ال",
+      "movie",
+      "كانت",
+      "جامدة",
+      "جدا"
+    ],
+    "labels": [
+      "AR",
+      "EN",
+      "AR",
+      "EN",
+      "EN"
+    ],
+    "sentiment": "neutral"
+  },
+  {
+    "model": "separate",
+    "tokens": [
+      "el",
+      "movie",
+      "كانت",
+      "gamda",
+      "gedan"
+    ],
+    "normalized": [
+      "ال",
+      "movie",
+      "كانت",
+      "جامدة",
+      "جدا"
+    ],
+    "labels": [
+      "AR",
+      "EN",
+      "AR",
+      "AR",
+      "AR"
+    ],
+    "sentiment": "neutral"
+  },
+  {
+    "model": "multi",
+    "tokens": [
+      "el",
+      "movie",
+      "كانت",
+      "gamda",
+      "gedan"
+    ],
+    "normalized": [
+      "ال",
+      "movie",
+      "كانت",
+      "جامدة",
+      "جدا"
+    ],
+    "labels": [
+      "AR",
+      "EN",
+      "AR",
+      "AR",
+      "AR"
+    ],
+    "sentiment": "neutral"
+  }
+]
