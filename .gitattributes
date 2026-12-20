@@ -1,0 +1,5 @@
+# Source manifests verify upstream LF bytes independent of Windows checkout settings.
+data/raw/lid.txt text eol=lf
+data/raw/hinglish.csv text eol=lf
+data/raw/Tweets.txt text eol=lf
+data/raw/4class-unbalanced-*.txt text eol=lf

@@ -1,0 +1,21 @@
+device,question,answerable,status,generated,fallback,expected_retrieved,grounded,reference_coverage,seconds,answer
+cuda,What format should my CSV upload use?,True,Full evidence fallback,False,True,True,True,True,0.7810000000026776,"Upload UTF-8 TXT with one sentence per line or CSV with a text column. Select models, click Analyze and download results. The limit is 50 rows."
+cuda,هل ممكن رفع ملف TXT؟,True,Full evidence fallback,False,True,True,True,True,3.437999999994645,ارفع ملف UTF-8 بصيغة TXT بسطر لكل جملة أو CSV بعمود text. اختر الموديلات واضغط Analyze ثم نزّل النتائج. الحد 50 سطرًا.
+cuda,What model handles Egyptian comments?,True,Full evidence fallback,False,True,True,True,True,1.3910000000032596,EESA predicts sentiment only for mixed Egyptian comments. Test macro-F1 was 66.11% on its own test split.
+cuda,محتاج اعرف تدريب طبقتين,True,Full evidence fallback,False,True,True,True,True,0.9060000000026776,نسخة Two layers تدرب آخر طبقتين ورأسي التصنيف. نختار البذرة الأعلى في Macro-F1 للمشاعر على بيانات التحقق.
+cuda,What do token colors and arrows indicate?,True,Full evidence fallback,False,True,True,True,True,5.264999999999418,Badges show tokens and labels. An arrow marks a predicted switch between AR and EN across any OTHER tokens.
+cuda,متى استخدم FINAL في تقييم الاتفاق؟,True,Full evidence fallback,False,True,True,True,True,1.7039999999979045,شغل notebooks/setup/Run_Evaluate.cmd بعد حفظ ملفي التصنيف المستقلين. راجع الاختلافات واحفظ النسخة المحسومة باسم labels_FINAL.jsonl ثم شغّله مجددًا.
+cuda,Which languages do AR and EN denote?,True,Full evidence fallback,False,True,True,True,True,0.9839999999967404,"AR covers Arabic and Franco, EN covers English, and OTHER covers names, symbols, punctuation and unresolved tokens."
+cuda,How many subword tokens fit?,True,Full evidence fallback,False,True,True,True,True,0.9060000000026776,The app uses at most 100 tokens. XLM-R also allows up to 256 subword tokens and can omit the end.
+cuda,ليه الثقة مش مضمونة؟,True,Full evidence fallback,False,True,True,True,True,0.5470000000059372,الدرجات ناتج Softmax وغير معايرة. الدرجة العالية لا تضمن صحة التصنيف.
+cuda,Does Franco support numbers in spellings?,True,Full evidence fallback,False,True,True,True,True,0.8120000000053551,Select XLM-R v2 to normalize spellings such as 3ayez and 7aga and reduce stretched letters. The dictionary leaves unknown words largely unchanged.
+cuda,Who won the world cup?,False,No match,False,False,True,True,True,0.014999999999417923,I couldn't find that in the app guide.
+cuda,ما عاصمة اليابان؟,False,No match,False,False,True,True,True,0.03199999999196734,المعلومة دي مش موجودة في دليل التطبيق.
+cuda,What datasets are used? How does Franco normalization work?,True,Full evidence fallback,False,True,True,True,True,5.828000000008615,"Tunisian TUNIZI comments form an external evaluation set. EESA supplies the separate Egyptian mixed-language sentiment experiment. Sabty supplies language tags and ASTD supplies sentiment.
+
+Select XLM-R v2 to normalize spellings such as 3ayez and 7aga and reduce stretched letters. The dictionary leaves unknown words largely unchanged."
+cuda,كيف اشغل التطبيق؟ ازاي اقارن الموديلات؟,True,Full evidence fallback,False,True,True,True,True,6.875,"من مجلد المشروع شغّل python app.py أو افتح notebooks/setup/Run_Demo.cmd. اختار الموديلات واكتب النص واضغط Analyze.
+
+من Compare models اختار أكثر من موديل ثم اضغط Analyze عشان تشوف نتائجهم لنفس النص جنب بعض."
+cuda,Which files hold final agreement decisions?,True,Full evidence fallback,False,True,True,True,True,1.1719999999913853,"Run notebooks/setup/Run_Evaluate.cmd after saving two independent files. Resolve disagreements, save labels_FINAL.jsonl and run it again."
+cuda,How are two layers chosen?,True,Full evidence fallback,False,True,True,True,True,3.312000000005355,Two layers tunes the last two layers and both heads. Validation sentiment macro-F1 determines the seed.

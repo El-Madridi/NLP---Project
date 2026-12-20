@@ -1,0 +1,7 @@
+{
+  "status": "blocked",
+  "server_started": true,
+  "browser": "Microsoft Edge",
+  "browser_error": "TargetClosedError; crashpad registration named pipe ended in the execution sandbox",
+  "scope": "Real Playwright browser launch did not succeed; do not count this as an end-to-end browser pass."
+}
