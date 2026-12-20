@@ -1,0 +1,104 @@
+[
+  {
+    "tokens": [
+      "service",
+      "متوسط",
+      "ana",
+      "average"
+    ],
+    "gold_tags": [
+      "EN",
+      "AR",
+      "AR",
+      "EN"
+    ],
+    "pred_tags": null,
+    "gold_sentiment": "neutral",
+    "pred_sentiment": "negative"
+  },
+  {
+    "tokens": [
+      "app",
+      "متوسط",
+      "ana",
+      "average"
+    ],
+    "gold_tags": [
+      "EN",
+      "AR",
+      "AR",
+      "EN"
+    ],
+    "pred_tags": null,
+    "gold_sentiment": "neutral",
+    "pred_sentiment": "negative"
+  },
+  {
+    "tokens": [
+      "app",
+      "عادي",
+      "3ady",
+      "normal"
+    ],
+    "gold_tags": [
+      "EN",
+      "AR",
+      "AR",
+      "EN"
+    ],
+    "pred_tags": null,
+    "gold_sentiment": "neutral",
+    "pred_sentiment": "positive"
+  },
+  {
+    "tokens": [
+      "المنتج",
+      "وحش",
+      "we7esh",
+      "bad"
+    ],
+    "gold_tags": [
+      "AR",
+      "AR",
+      "AR",
+      "EN"
+    ],
+    "pred_tags": null,
+    "gold_sentiment": "negative",
+    "pred_sentiment": "negative"
+  },
+  {
+    "tokens": [
+      "الفيلم",
+      "سيئ",
+      "mesh",
+      "awful"
+    ],
+    "gold_tags": [
+      "AR",
+      "AR",
+      "AR",
+      "EN"
+    ],
+    "pred_tags": null,
+    "gold_sentiment": "negative",
+    "pred_sentiment": "negative"
+  },
+  {
+    "tokens": [
+      "service",
+      "عادي",
+      "3ady",
+      "normal"
+    ],
+    "gold_tags": [
+      "EN",
+      "AR",
+      "AR",
+      "EN"
+    ],
+    "pred_tags": null,
+    "gold_sentiment": "neutral",
+    "pred_sentiment": "positive"
+  }
+]

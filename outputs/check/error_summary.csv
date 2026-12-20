@@ -1,0 +1,6 @@
+run,script,switch,mean,count
+outputs\check,Arabic,False,0.75,4
+outputs\check,Arabic,True,1.0,4
+outputs\check,Franco,False,1.0,6
+outputs\check,Latin/other,False,1.0,4
+outputs\check,Latin/other,True,1.0,6
