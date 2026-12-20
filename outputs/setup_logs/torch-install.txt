@@ -1,0 +1,6 @@
+Looking in indexes: https://download.pytorch.org/whl/cu124
+Collecting torch==2.6.0+cu124
+  Using cached https://download-r2.pytorch.org/whl/cu124/torch-2.6.0%2Bcu124-cp311-cp311-win_amd64.whl.metadata (28 kB)
+Using cached https://download-r2.pytorch.org/whl/cu124/torch-2.6.0%2Bcu124-cp311-cp311-win_amd64.whl (2532.4 MB)
+Installing collected packages: torch
+Successfully installed torch-2.6.0+cu124
