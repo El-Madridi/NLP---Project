@@ -1,7 +1,18 @@
 {
-  "status": "blocked",
-  "server_started": true,
+  "status": "passed_on_retry",
   "browser": "Microsoft Edge",
-  "browser_error": "TargetClosedError; crashpad registration named pipe ended in the execution sandbox",
-  "scope": "Real Playwright browser launch did not succeed; do not count this as an end-to-end browser pass."
+  "execution": "User local PowerShell, offline model settings",
+  "checks": {
+    "text": true,
+    "csv": true,
+    "txt": true,
+    "download": true,
+    "compare": true,
+    "charcnn": true,
+    "research": true,
+    "assistant": true
+  },
+  "first_attempt": "Batch CSV/TXT passed; 3-model CSV comparison assertion failed at line 127. Second run completed all eight checks successfully. The initial failure was intermittent; timing/rerender is a possible cause, not confirmed.",
+  "zip_scope": "The browser-tested application and five implementation notebooks match the verified ZIP byte for byte. The ZIP is preserved unchanged; this updated status is a sidecar.",
+  "zip_sha256": "13FF711E54FA5429507862BBC0D41CF8EDBE0D99E2CAD3304F22579DD23034A7"
 }
