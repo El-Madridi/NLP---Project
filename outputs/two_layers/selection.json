@@ -1,0 +1,1 @@
+{"mode":"two_layers","seed":43,"best_epoch":4,"validation_f1":0.6273845238,"loss":0.7596054077,"sentiment_f1":0.5970630323,"token_f1":0.9256309162,"seconds":82.9346542,"peak_gpu_mb":636.5537109375}
