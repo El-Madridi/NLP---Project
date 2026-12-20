@@ -1,0 +1,14 @@
+pretrained/
+.venv*/
+.qa311/
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+*.whl
+data/team/AI_DRAFT.jsonl
+data/team/labels_*.jsonl
+outputs/team/
+data/team_ready/AI_DRAFT.jsonl
+data/team_review/AI_DRAFT.jsonl
+data/team_ready/AI_DRAFT.jsonl
+data/team_review/AI_DRAFT.jsonl

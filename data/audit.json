@@ -1,0 +1,74 @@
+{
+  "stats": {
+    "train": {
+      "rows": 7219,
+      "tags": {
+        "AR": 13565,
+        "OTHER": 3122,
+        "EN": 4879
+      },
+      "sentiments": {
+        "positive": 481,
+        "negative": 1012,
+        "neutral": 4010
+      },
+      "sources": {
+        "Sabty": 1716,
+        "ASTD": 5503
+      },
+      "over100": 12
+    },
+    "validation": {
+      "rows": 2201,
+      "tags": {
+        "AR": 2974,
+        "OTHER": 678,
+        "EN": 1102
+      },
+      "sentiments": {
+        "positive": 159,
+        "negative": 336,
+        "neutral": 1336
+      },
+      "sources": {
+        "Sabty": 370,
+        "ASTD": 1831
+      },
+      "over100": 1
+    },
+    "test": {
+      "rows": 2184,
+      "tags": {
+        "AR": 2779,
+        "EN": 903,
+        "OTHER": 527
+      },
+      "sentiments": {
+        "positive": 159,
+        "negative": 336,
+        "neutral": 1334
+      },
+      "sources": {
+        "Sabty": 355,
+        "ASTD": 1829
+      },
+      "over100": 3
+    }
+  },
+  "counts": {
+    "segmented_words": 777,
+    "raw_pos": 799,
+    "raw_neg": 1684,
+    "raw_obj": 6691,
+    "raw_neutral": 832,
+    "duplicates_removed": 65,
+    "excluded_conflicts_or_overlap": 12
+  },
+  "sha256": {
+    "4class-unbalanced-test.txt": "0d93a959c8c76605800c286850fe7db68862f83b86b40b986f437b4ae3a02ffd",
+    "4class-unbalanced-train.txt": "8185cfd11bf53ae26aadbee355ee9f509863511ffebed63b4b64c504a8a73b5d",
+    "4class-unbalanced-validation.txt": "2b262a9141a99220ccd69390417f1eaf1b7f0ae67b8e0e7aa85308fd7c12ad0a",
+    "lid.txt": "fe3bbb10f8c79fb7923ee94a27222f0df7665734353ac5811c0436020c7e8a2a",
+    "Tweets.txt": "616de26a4e420d98611e16a2c4b61be6b83fd6e6951a8a4985da565871506e04"
+  }
+}

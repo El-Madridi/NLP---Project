@@ -1,0 +1,26 @@
+{
+  "lid.txt": {
+    "url": "https://raw.githubusercontent.com/CSabty/Arabic-English-Intra-Word-Code-Switching-Corpus/ed202b5f1a903943450e20f02aa17c20c6b286e9/AR-EN%20Intra-word%20CS%20Corpus.txt",
+    "sha256": "fe3bbb10f8c79fb7923ee94a27222f0df7665734353ac5811c0436020c7e8a2a"
+  },
+  "hinglish.csv": {
+    "url": "https://raw.githubusercontent.com/OmprakashMaurya16/Code-Mix/a02bd8265cfa40a5f46d2aca8f218e5021e4c1c3/backend/data/processed/test_with_gold_labels.csv",
+    "sha256": "442f349dde1f3c42dc639ee605c75e7d4f23457a79161f8599d2857617889f89"
+  },
+  "Tweets.txt": {
+    "url": "https://raw.githubusercontent.com/mahmoudnabil/ASTD/0eac69a559bbc38a2cf06266411fa8bf47eed042/data/Tweets.txt",
+    "sha256": "616de26a4e420d98611e16a2c4b61be6b83fd6e6951a8a4985da565871506e04"
+  },
+  "4class-unbalanced-test.txt": {
+    "url": "https://raw.githubusercontent.com/mahmoudnabil/ASTD/0eac69a559bbc38a2cf06266411fa8bf47eed042/data/4class-unbalanced-test.txt",
+    "sha256": "0d93a959c8c76605800c286850fe7db68862f83b86b40b986f437b4ae3a02ffd"
+  },
+  "4class-unbalanced-train.txt": {
+    "url": "https://raw.githubusercontent.com/mahmoudnabil/ASTD/0eac69a559bbc38a2cf06266411fa8bf47eed042/data/4class-unbalanced-train.txt",
+    "sha256": "8185cfd11bf53ae26aadbee355ee9f509863511ffebed63b4b64c504a8a73b5d"
+  },
+  "4class-unbalanced-validation.txt": {
+    "url": "https://raw.githubusercontent.com/mahmoudnabil/ASTD/0eac69a559bbc38a2cf06266411fa8bf47eed042/data/4class-unbalanced-validation.txt",
+    "sha256": "2b262a9141a99220ccd69390417f1eaf1b7f0ae67b8e0e7aa85308fd7c12ad0a"
+  }
+}
