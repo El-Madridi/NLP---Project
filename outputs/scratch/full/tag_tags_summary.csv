@@ -1,0 +1,10 @@
+script,switch,mean,count
+Arabic,between,0.6666666666666666,3
+Arabic,none,0.964022894521668,1223
+Arabic,within,0.6258064516129033,155
+Franco,between,1.0,3
+Franco,none,0.9209453952730237,1227
+Franco,within,0.8640776699029126,206
+Latin/other,between,0.6,5
+Latin/other,none,0.7144221585482331,1047
+Latin/other,within,0.41414141414141414,297
