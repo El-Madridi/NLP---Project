@@ -1,0 +1,431 @@
+{'train': {'rows': 7219, 'tags': Counter({'AR': 13565, 'EN': 4879, 'OTHER': 3122}), 'sentiments': Counter({'neutral': 4010, 'negative': 1012, 'positive': 481}), 'sources': Counter({'ASTD': 5503, 'Sabty': 1716}), 'over100': 12}, 'validation': {'rows': 2201, 'tags': Counter({'AR': 2974, 'EN': 1102, 'OTHER': 678}), 'sentiments': Counter({'neutral': 1336, 'negative': 336, 'positive': 159}), 'sources': Counter({'ASTD': 1831, 'Sabty': 370}), 'over100': 1}, 'test': {'rows': 2184, 'tags': Counter({'AR': 2779, 'EN': 903, 'OTHER': 527}), 'sentiments': Counter({'neutral': 1334, 'negative': 336, 'positive': 159}), 'sources': Counter({'ASTD': 1829, 'Sabty': 355}), 'over100': 3}} Counter({'raw_obj': 6691, 'raw_neg': 1684, 'raw_neutral': 832, 'raw_pos': 799, 'segmented_words': 777, 'duplicates_removed': 65, 'excluded_conflicts_or_overlap': 12})
+Inputs and result counts verified
+notebooks\01_Explore.ipynb:7: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  "source": [
+{'segmented_words': 777, 'raw_pos': 799, 'raw_neg': 1684, 'raw_obj': 6691, 'raw_neutral': 832, 'duplicates_removed': 65, 'excluded_conflicts_or_overlap': 12}
+split   test  train  validation
+source                         
+ASTD    1829   5503        1831
+Sabty    355   1716         370
+source       
+ASTD    count    9163.000000
+        mean       16.466441
+        std         7.457355
+        min         1.000000
+        25%        11.000000
+        50%        16.000000
+        75%        21.000000
+        max        94.000000
+Sabty   count    2441.000000
+        mean       12.506760
+        std        16.663179
+        min         1.000000
+        25%         4.000000
+        50%         7.000000
+        75%        14.000000
+        max       212.000000
+Name: tokens, dtype: float64
+16 rows above token limit
+sentiment   negative  neutral  positive
+split                                  
+test             195      254       361
+train            592      772      1087
+validation       196      255       360
+PASSED 01_Explore.ipynb
+{'segmented_words': 777, 'raw_pos': 799, 'raw_neg': 1684, 'raw_obj': 6691, 'raw_neutral': 832, 'duplicates_removed': 65, 'excluded_conflicts_or_overlap': 12}
+split   test  train  validation
+source                         
+ASTD    1829   5503        1831
+Sabty    355   1716         370
+ids, features, labels torch.Size([4, 25]) torch.Size([4, 25, 4]) torch.Size([4, 25])
+tag logits, sentence logits [torch.Size([4, 25, 3]), torch.Size([4, 3])]
+     model   variant  ...  fit_eval_seconds  shared_encoding_seconds
+0  scratch      full  ...        127.185704                      0.0
+1  scratch  no_chars  ...        103.728020                      0.0
+2  scratch   no_norm  ...        111.461473                      0.0
+
+[3 rows x 6 columns]
+31115 0.19230546884032837
+PASSED 02_Train.ipynb
+notebooks\03_Experiments.ipynb:7: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  "source": [
+notebooks\03_Experiments.ipynb:7: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  "source": [
+{'segmented_words': 777, 'raw_pos': 799, 'raw_neg': 1684, 'raw_obj': 6691, 'raw_neutral': 832, 'duplicates_removed': 65, 'excluded_conflicts_or_overlap': 12}
+split   test  train  validation
+source                         
+ASTD    1829   5503        1831
+Sabty    355   1716         370
+     piece  word_id
+0      <s>      NaN
+1      ▁el      0.0
+2   ▁movie      1.0
+3    ▁كانت      2.0
+4     ▁gam      3.0
+5       da      3.0
+6      ▁ge      4.0
+7      dan      4.0
+8       ▁3      5.0
+9      aye      5.0
+10       z      5.0
+11      ▁7      6.0
+12     aga      6.0
+13    </s>      NaN
+Only the first subword of each word receives a target.
+      model        variant  ...  fit_eval_seconds  shared_encoding_seconds
+0   scratch           full  ...        127.185704                    0.000
+1   scratch       no_chars  ...        103.728020                    0.000
+2   scratch        no_norm  ...        111.461473                    0.000
+3  separate           full  ...         38.594000                   20.844
+4  separate       no_chars  ...         38.344000                   20.844
+5  separate        no_norm  ...         38.640000                   20.750
+6     multi           full  ...         44.297000                   20.844
+7     multi       no_chars  ...         43.703000                   20.844
+8     multi        no_norm  ...         43.687000                   20.750
+9    tuning  scratch_lr001  ...         92.170840                    0.000
+
+[10 rows x 6 columns]
+variant       full  no_chars   no_norm
+model                                 
+multi     0.917806  0.914627  0.922482
+scratch   0.771632  0.744165  0.787724
+separate  0.921944  0.920045  0.926418
+variant       full  no_chars   no_norm
+model                                 
+multi     0.524735  0.560727  0.518840
+scratch   0.307518  0.358145  0.304214
+separate  0.503960  0.509051  0.502943
+       setting   task  ...  sentiment_f1  shared_encoding_seconds
+0      v2_full  joint  ...      0.565077                   36.922
+1  v2_no_chars  joint  ...      0.474129                   36.922
+2         half  joint  ...      0.563625                   36.922
+3       double  joint  ...      0.564944                   36.922
+4     tag1e-05    tag  ...           NaN                   38.344
+5     tag4e-05    tag  ...           NaN                   38.344
+6    sent1e-05   sent  ...      0.476360                   38.344
+7    sent4e-05   sent  ...      0.570038                   38.344
+
+[8 rows x 8 columns]
+PASSED 03_Experiments.ipynb
+notebooks\04_Evaluation.ipynb:7: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  "source": [
+notebooks\04_Evaluation.ipynb:20: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  "import os, sys, json, subprocess\n",
+notebooks\04_Evaluation.ipynb:7: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  "source": [
+notebooks\04_Evaluation.ipynb:20: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  "import os, sys, json, subprocess\n",
+{'segmented_words': 777, 'raw_pos': 799, 'raw_neg': 1684, 'raw_obj': 6691, 'raw_neutral': 832, 'duplicates_removed': 65, 'excluded_conflicts_or_overlap': 12}
+split   test  train  validation
+source                         
+ASTD    1829   5503        1831
+Sabty    355   1716         370
+Majority macro-F1 0.2645042957814461
+              precision    recall  f1-score   support
+
+          AR       0.84      0.94      0.89      2740
+          EN       0.79      0.56      0.66       902
+       OTHER       0.85      0.71      0.77       524
+
+    accuracy                           0.83      4166
+   macro avg       0.82      0.74      0.77      4166
+weighted avg       0.83      0.83      0.82      4166
+
+{'tokens': ['😅✌🏻'], 'gold_tags': ['OTHER'], 'pred_tags': ['OTHER'], 'gold_sentiment': None, 'pred_sentiment': None}
+{'tokens': ['nope'], 'gold_tags': ['EN'], 'pred_tags': ['OTHER'], 'gold_sentiment': None, 'pred_sentiment': None}
+Majority macro-F1 0.2811676678259037
+              precision    recall  f1-score   support
+
+    negative       0.37      0.04      0.07       336
+     neutral       0.73      0.98      0.84      1334
+    positive       0.50      0.01      0.01       159
+
+    accuracy                           0.73      1829
+   macro avg       0.53      0.34      0.31      1829
+weighted avg       0.65      0.73      0.63      1829
+
+{'tokens': ['المتجولون'], 'gold_tags': None, 'pred_tags': None, 'gold_sentiment': 'neutral', 'pred_sentiment': 'neutral'}
+{'tokens': ['هاهاهاهاهاها'], 'gold_tags': None, 'pred_tags': None, 'gold_sentiment': 'positive', 'pred_sentiment': 'neutral'}
+                            run  common_tokens  macro_f1
+0          outputs\scratch\full           4164  0.771312
+1      outputs\scratch\no_chars           4164  0.743769
+2       outputs\scratch\no_norm           4164  0.787456
+3         outputs\separate\full           4164  0.921944
+4     outputs\separate\no_chars           4164  0.920045
+5      outputs\separate\no_norm           4164  0.926418
+6            outputs\multi\full           4164  0.917806
+7        outputs\multi\no_chars           4164  0.914627
+8         outputs\multi\no_norm           4164  0.922482
+9  outputs\tuning\scratch_lr001           4164  0.838159
+PASSED 04_Evaluation.ipynb
+            tags  sentiment
+split                      
+test         355       1829
+train       1716       5503
+validation   370       1831
+sentiment   negative   neutral  positive
+split                                   
+test        0.183707  0.729360  0.086933
+train       0.183900  0.728693  0.087407
+validation  0.183506  0.729656  0.086838
+<IPython.core.display.Image object>
+PASSED 05_Data.ipynb
+     word      v1    v2
+0   3ayez    عايز  عايز
+1  7agaaa  7agaaa  حاجة
+2   7elwa   7elwa  حلوة
+3      AI      AI    AI
+4      مش      مش    مش
+[('msh', 'مش'), ('7lw', 'حلو'), ('5ales', 'خالص'), ('iPhone13', 'iPhone13'), ('😍', '😍')]
+{'raw': {'word_accuracy': 0.3888888888888889, 'cer': 0.6666666666666666}, 'v1': {'word_accuracy': 0.7222222222222222, 'cer': 0.2753623188405797}, 'v2': {'word_accuracy': 0.8888888888888888, 'cer': 0.13043478260869565}, 'preview': {'word_accuracy': 1.0, 'cer': 0.0}}
+PASSED 06_Normalization.ipynb
+['7elwww', '!', 'الmovie', 'جامد', '😍']
+['7elwww', '!', 'الmovie', 'جامد', '😍']
+    piece   id
+0     <s>  NaN
+1   ▁كانت  0.0
+2      ▁3  1.0
+3     aye  1.0
+4       z  1.0
+5      ▁7  2.0
+6     aga  2.0
+7  ▁movie  3.0
+8    </s>  NaN
+PASSED 07_Tokens.ipynb
+     model   variant  ...  fit_eval_seconds  shared_encoding_seconds
+0  scratch      full  ...        127.185704                      0.0
+1  scratch  no_chars  ...        103.728020                      0.0
+2  scratch   no_norm  ...        111.461473                      0.0
+
+[3 rows x 6 columns]
+torch.Size([1, 5, 128])
+<IPython.core.display.Image object>
+PASSED 08_Scratch.ipynb
+      model   variant  ...  fit_eval_seconds  shared_encoding_seconds
+3  separate      full  ...            38.594                   20.844
+4  separate  no_chars  ...            38.344                   20.844
+5  separate   no_norm  ...            38.640                   20.750
+
+[3 rows x 6 columns]
+      model  head device     params  active_fit_params    warm_ms      peak_mb
+2  separate   tag   cuda  278052102            7094019  26.959835  1070.700195
+3  separate  sent   cuda  278052102            7094019  21.803945  1070.700195
+<IPython.core.display.Image object>
+PASSED 09_Separate.ipynb
+<IPython.core.display.Image object>
+      model variant  ...  fit_eval_seconds  shared_encoding_seconds
+0   scratch    full  ...        127.185704                    0.000
+3  separate    full  ...         38.594000                   20.844
+6     multi    full  ...         44.297000                   20.844
+
+[3 rows x 6 columns]
+       setting  sent_weight  token_f1  sentiment_f1
+0      v2_full          1.0  0.920137      0.565077
+1  v2_no_chars          1.0  0.914773      0.474129
+2         half          0.5  0.921190      0.563625
+3       double          2.0  0.913064      0.564944
+<IPython.core.display.Image object>
+PASSED 10_Joint.ipynb
+      model variant  sentiment_f1 dataset       split
+22  xlmr_v2   1e-05      0.568048    ASTD  validation
+23  xlmr_v2   2e-05      0.471136    ASTD  validation
+24  xlmr_v2   4e-05      0.529162    ASTD  validation
+25  balance     0.5      0.589065    ASTD  validation
+26  balance     1.0      0.577630    ASTD  validation
+27  balance     0.0      0.594169    ASTD  validation
+          mode  seed  best_epoch  ...  token_f1    seconds  peak_gpu_mb
+10  two_layers    43           4  ...  0.925631  82.934654   636.553711
+11  two_layers    44           5  ...  0.923756  84.474126   635.700195
+9   two_layers    42           3  ...  0.919883  81.873965   635.208984
+
+[3 rows x 9 columns]
+PASSED 11_Tuning.ipynb
+           sentiment_f1            ... peak_gpu_mb          
+                   mean       std  ...        mean       std
+mode                               ...                      
+control        0.570040  0.008118  ...  385.826172  0.979073
+focal          0.572972  0.014033  ...  385.949382  0.786979
+sampling       0.567774  0.024839  ...  385.350098  0.238010
+two_layers     0.586743  0.010491  ...  635.820964  0.680449
+
+[4 rows x 8 columns]
+       model    mode    n  macro_f1 device  cold_ms_per_row      peak_mb
+0    scratch  binary  300  0.382716   cuda         2.967868    29.097656
+2   separate  binary  300  0.412620   cuda        11.731245  1100.506348
+4      multi  binary  300  0.393030   cuda        11.036023  1100.506348
+6   adjusted  binary  300  0.552287   cuda        14.119105  1100.491699
+8         v2  binary  300  0.419018   cuda        12.560218  1100.491699
+10     egypt  binary  300  0.535503   cuda        13.803119  1100.491699
+{'negative': {'precision': 0.7670454545454546, 'recall': 0.9, 'f1-score': 0.8282208588957055, 'support': 150.0}, 'positive': {'precision': 0.8790322580645161, 'recall': 0.7266666666666667, 'f1-score': 0.7956204379562044, 'support': 150.0}, 'accuracy': 0.8133333333333334, 'macro avg': {'precision': 0.8230388563049853, 'recall': 0.8133333333333334, 'f1-score': 0.8119206484259549, 'support': 300.0}, 'weighted avg': {'precision': 0.8230388563049853, 'recall': 0.8133333333333334, 'f1-score': 0.8119206484259549, 'support': 300.0}, 'seconds': 0.3971923000062816}
+PASSED 12_Balance.ipynb
+          token_f1                      ...                                  
+variant       full  no_chars   no_norm  ...  no_chars   no_norm scratch_lr001
+model                                   ...                                  
+multi     0.917806  0.914627  0.922482  ...  0.560727  0.518840           NaN
+scratch   0.771632  0.744165  0.787724  ...  0.358145  0.304214           NaN
+separate  0.921944  0.920045  0.926418  ...  0.509051  0.502943           NaN
+tuning         NaN       NaN       NaN  ...       NaN       NaN      0.399068
+
+[4 rows x 8 columns]
+variant   full  no_chars   no_norm
+model                             
+multi      0.0 -0.003178  0.004676
+scratch    0.0 -0.027467  0.016091
+separate   0.0 -0.001899  0.004475
+variant   full  no_chars   no_norm
+model                             
+multi      0.0  0.035992 -0.005895
+scratch    0.0  0.050627 -0.003304
+separate   0.0  0.005091 -0.001017
+PASSED 13_Ablation.ipynb
+                            run  common_tokens  macro_f1
+0          outputs\scratch\full           4164  0.771312
+1      outputs\scratch\no_chars           4164  0.743769
+2       outputs\scratch\no_norm           4164  0.787456
+3         outputs\separate\full           4164  0.921944
+4     outputs\separate\no_chars           4164  0.920045
+5      outputs\separate\no_norm           4164  0.926418
+6            outputs\multi\full           4164  0.917806
+7        outputs\multi\no_chars           4164  0.914627
+8         outputs\multi\no_norm           4164  0.922482
+9  outputs\tuning\scratch_lr001           4164  0.838159
+       model  sentiment_f1
+30  adjusted      0.514467
+31     egypt      0.661116
+        model   head device  ...  active_fit_params    warm_ms      peak_mb
+0     scratch    tag   cuda  ...            4678403   5.664170    27.800781
+1     scratch   sent   cuda  ...            4413827   4.464900    27.800781
+2    separate    tag   cuda  ...            7094019  26.959835  1070.700195
+3    separate   sent   cuda  ...            7094019  21.803945  1070.700195
+4       multi  joint   cuda  ...            7096326  15.676120  1070.700195
+5    adjusted  joint   cuda  ...            7092486  15.877390  1070.685547
+6          v2  joint   cuda  ...            7092486  19.423570  1070.685547
+7       egypt   sent   cuda  ...            7090179  21.258565  1070.685547
+8  two_layers  joint   cuda  ...           14180358  21.818015  1070.685547
+
+[9 rows x 7 columns]
+         model  token_f1  sentiment_f1      seconds       dataset split
+0        small  0.825701      0.307399   189.853776  Sabty + ASTD  test
+1         deep  0.846959      0.282851  1194.507367  Sabty + ASTD  test
+2       bilstm  0.819212      0.311772   101.539974  Sabty + ASTD  test
+3      charcnn  0.905065      0.280924   100.420275  Sabty + ASTD  test
+4  unicode_cnn  0.906566      0.362852    59.049095  Sabty + ASTD  test
+5     tfidf_lr  0.937768      0.578426          NaN  Sabty + ASTD  test
+PASSED 14_Evaluation.ipynb
+       model group_by   switch  support  errors  accuracy  low_support
+0   adjusted   switch  between       11       1  0.909091         True
+1   adjusted   switch     none     3495     163  0.953362        False
+2   adjusted   switch   within      658      94  0.857143        False
+3      multi   switch  between       11       1  0.909091         True
+4      multi   switch     none     3495     165  0.952790        False
+5      multi   switch   within      658      80  0.878419        False
+6    scratch   switch  between       11       3  0.727273         True
+7    scratch   switch     none     3497     440  0.874178        False
+8    scratch   switch   within      658     260  0.604863        False
+9   separate   switch  between       11       0  1.000000         True
+10  separate   switch     none     3495     162  0.953648        False
+11  separate   switch   within      658      76  0.884498        False
+12        v2   switch  between       11       1  0.909091         True
+13        v2   switch     none     3495     152  0.956509        False
+14        v2   switch   within      658      99  0.849544        False
+                                                text  ...  separate
+0                                ! اللى خلف ما مات !  ...   neutral
+1  " # الهولوكوست " أبشع جريمة في التاريخ الحديث ...  ...   neutral
+2  " : # ذات_مومنت لما تكتشف أن عمرك شوية ويولي ز...  ...   neutral
+3  " للأسف في مصر عندنا جميع أنواع السياحة ومش عا...  ...   neutral
+4  # أماني_الخياط عايزه الرئيس يلغي قانون التظاهر...  ...  negative
+5  # اخطر_انواع_النساء الخارجيات الحروريات اللاتي...  ...  negative
+
+[6 rows x 5 columns]
+       model                cue      mean  sum  count
+0      joint                all  0.253144  463   1829
+1      joint              emoji  0.545455    6     11
+2      joint           negation  0.322785   51    158
+3      joint  sarcasm candidate  0.500000    2      4
+4      joint            stretch  0.425926   23     54
+5    scratch                all  0.274467  502   1829
+6    scratch              emoji  0.454545    5     11
+7    scratch           negation  0.411392   65    158
+8    scratch  sarcasm candidate  0.250000    1      4
+9    scratch            stretch  0.333333   18     54
+10  separate                all  0.241662  442   1829
+11  separate              emoji  0.454545    5     11
+12  separate           negation  0.335443   53    158
+13  separate  sarcasm candidate  0.250000    1      4
+14  separate            stretch  0.351852   19     54
+PASSED 15_Errors.ipynb
+<IPython.core.display.Image object>
+       model       mode    n  macro_f1 device  cold_ms_per_row      peak_mb
+0    scratch     binary  300  0.382716   cuda         2.967868    29.097656
+1    scratch  sentiment  300  0.000000   cuda         2.967868    29.097656
+2   separate     binary  300  0.412620   cuda        11.731245  1100.506348
+3   separate  sentiment  300  0.004386   cuda        11.731245  1100.506348
+4      multi     binary  300  0.393030   cuda        11.036023  1100.506348
+5      multi  sentiment  300  0.004357   cuda        11.036023  1100.506348
+6   adjusted     binary  300  0.552287   cuda        14.119105  1100.491699
+7   adjusted  sentiment  300  0.030025   cuda        14.119105  1100.491699
+8         v2     binary  300  0.419018   cuda        12.560218  1100.491699
+9         v2  sentiment  300  0.000000   cuda        12.560218  1100.491699
+10     egypt     binary  300  0.535503   cuda        13.803119  1100.491699
+11     egypt  sentiment  300  0.131455   cuda        13.803119  1100.491699
+      model    n  delta_f1  ...  gained  mcnemar_p  p_bonferroni
+0  adjusted  350 -0.042897  ...      13   0.584665           1.0
+1     egypt  350  0.006906  ...      19   0.607591           1.0
+2     multi  350 -0.031926  ...      13   1.000000           1.0
+3   scratch  350 -0.042854  ...       5   0.774414           1.0
+4  separate  350 -0.035835  ...      12   1.000000           1.0
+5        v2  350 -0.012118  ...      14   0.690038           1.0
+
+[6 rows x 9 columns]
+<IPython.core.display.Image object>
+        model           subset     n  macro_f1  negative   neutral  positive
+0    adjusted              all  3000  0.239964  0.010000  0.992727  0.084000
+1    adjusted   Hindi majority  1920  0.201769  0.000000  1.000000  0.033632
+2    adjusted  English or tied  1080  0.301370  0.068702  0.979747  0.124549
+3       egypt              all  3000  0.418885  0.008889  0.806364  0.659000
+4       egypt   Hindi majority  1920  0.380935  0.001300  0.831206  0.616592
+5       egypt  English or tied  1080  0.484176  0.053435  0.762025  0.693141
+6  two_layers              all  3000  0.250108  0.048889  0.982727  0.061000
+7  two_layers   Hindi majority  1920  0.207766  0.022107  0.994326  0.020179
+8  two_layers  English or tied  1080  0.346410  0.206107  0.962025  0.093863
+PASSED 16_Robustness.ipynb
+<IPython.core.display.Image object>
+top1              1.0
+top3              1.0
+supported         1.0
+correct_source    1.0
+dtype: float64 Empty DataFrame
+Columns: [question, expected, top1, top3, supported, correct_source, status, answer]
+Index: []
+top1              1.0
+required_facts    1.0
+grounded          1.0
+dtype: float64
+Empty DataFrame
+Columns: [question, answer]
+Index: []
+PASSED 17_RAG.ipynb
+2026-12-19 20:24:40.316 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-19 20:24:45.586 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+----------------------------------------------------------------------
+Ran 22 tests in 8.788s
+
+OK
+Waiting for exactly two completed labels_NAME.jsonl files or --pair A B
+2026-12-19 20:25:08.186 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-19 20:25:08.401 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+MATCH scratch
+2026-12-19 20:25:09.334 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-19 20:25:12.034 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+MATCH separate
+2026-12-19 20:25:19.018 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+MATCH multi
+2026-12-19 20:25:22.630 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+MATCH adjusted
+2026-12-19 20:25:25.567 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+MATCH v2
+2026-12-19 20:25:28.546 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+MATCH two_layers
+2026-12-19 20:25:33.766 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+MATCH egypt
+Verified isolated extracted archive

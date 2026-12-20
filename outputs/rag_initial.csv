@@ -1,0 +1,35 @@
+question,expected,top1,top3,supported,correct_source,status,answer
+ازاي اشغل التطبيق,Run the app / تشغيل التطبيق,True,True,True,True,Qwen · verified extract,افتح Run_Demo.cmd من مجلد المشروع. اختار الموديلات واكتب النص واضغط Analyze.
+How do I launch the app?,Run the app / تشغيل التطبيق,True,True,True,True,Qwen · verified extract,"Open Run_Demo.cmd in the project folder. Select models, enter text and press Analyze."
+ازاي اقارن الموديلات,Compare / المقارنة,True,True,True,True,Qwen · verified extract,من Compare models اختار أكثر من موديل ثم اضغط Analyze عشان تشوف نتائجهم لنفس النص جنب بعض.
+How do I compare models?,Compare / المقارنة,True,True,True,True,Qwen · verified extract,Select several entries under Compare models and press Analyze to compare their outputs on the same input.
+رموز اللغة معناها إيه,Language labels / رموز اللغة,True,True,True,True,Qwen · verified extract,AR للعربي والفرانكو، وEN للإنجليزي، وOTHER للأسماء والرموز والترقيم والحالات غير المحسومة.
+What does OTHER mean?,Language labels / رموز اللغة,True,True,True,True,Qwen · verified extract,"AR covers Arabic and Franco, EN covers English, and OTHER covers names, symbols, punctuation and unresolved tokens."
+يعني ايه مشاعر محايدة,Sentiment / المشاعر,True,True,True,True,Qwen · verified extract,توقع المشاعر يخص الجملة كلها. الفئات إيجابي وسلبي ومحايد، واستخدمنا التغريدات الموضوعية كتقريب للمحايد.
+Which sentiment classes exist?,Sentiment / المشاعر,True,True,True,True,Qwen · verified extract,"Sentiment applies to the whole input. Classes are positive, negative and neutral. Objective tweets serve as a neutral proxy."
+هل الثقة احتمال دقيق,Confidence / الثقة,True,True,True,True,Qwen · verified extract,الدرجات ناتج Softmax وغير معايرة. الدرجة العالية لا تضمن صحة التصنيف.
+Are confidence scores calibrated?,Confidence / الثقة,True,True,True,True,Qwen · verified extract,Scores are uncalibrated softmax outputs. A high score does not guarantee a correct prediction.
+ازاي احول الفرانكو,Franco / تطبيع الفرانكو,True,True,True,True,Qwen · verified extract,القاموس محدود والكلمات المجهولة ممكن تفضل زي ما هي.
+How does Franco normalization work?,Franco / تطبيع الفرانكو,True,True,True,True,Qwen · verified extract,The dictionary leaves unknown words largely unchanged.
+حدود الطول كام كلمة,Length limits / حدود الطول,True,True,True,True,Qwen · verified extract,التطبيق بيحلل أول 100 كلمة أو رمز. XLM-R كمان له حد 256 جزء كلمة، فممكن يستبعد نهاية النص.
+What is the token limit?,Length limits / حدود الطول,True,True,True,True,Qwen · verified extract,The app uses at most 100 tokens.
+يعني ايه التدريب المشترك,Joint training / التدريب المشترك,True,True,True,True,Qwen · verified extract,المنفصل بيدرّب نسخة من الطبقة الأخيرة لكل مهمة. المشترك بيدرّب نفس الطبقة للمهمتين. أول 11 طبقة من XLM-R ثابتة.
+What is joint learning?,Joint training / التدريب المشترك,True,True,True,True,Qwen · verified extract,Separate training tunes a copy of the final layer per task. Joint training shares that layer. The first 11 XLM-R layers stay frozen.
+ايه افضل موديل للمشاعر,Sentiment performance / أفضل نتيجة مشاعر,True,True,True,True,Qwen · verified extract,أعلى نتيجة مشاعر مسجلة على اختبار ASTD المعدّل كانت 59.26% Macro-F1 للنسخة Adjusted sentiment بعد ضبط القرار على التحقق.
+Best sentiment performance?,Sentiment performance / أفضل نتيجة مشاعر,True,True,True,True,Qwen · verified extract,Adjusted sentiment reached 59.26% macro-F1 on the modified ASTD test after tuning decision offsets on validation data.
+ازاي نصنف العينة,Annotation / تصنيف الفريق,False,False,False,False,No match,المعلومة دي مش موجودة في دليل التطبيق.
+How do team members annotate?,Annotation / تصنيف الفريق,True,True,True,True,Qwen · verified extract,Open Run_Annotation.cmd and label the sample independently before viewing suggestions. Compare two human annotations to measure agreement.
+مصادر البيانات ايه,Sources / البيانات,True,True,True,True,Qwen · verified extract,استخدمنا Sabty للغة وASTD للمشاعر. تعليقات TUNIZI التونسية اختبار خارجي منفصل عن التدريب.
+Which datasets are used?,Sources / البيانات,False,False,False,False,No match,I couldn't find that in the app guide.
+ايه تجربة البحث,Research / تجربة البحث,True,True,True,False,Qwen · verified extract,عند استبدال كل الكلمات المؤهلة تراجع مؤشر المشاعر 4.29 نقطة للنسخة المعدّلة و1.21 نقطة لنسخة v2.
+What is the research experiment?,Research / تجربة البحث,True,True,True,True,Qwen · verified extract,The experiment translates different fractions of eligible words into English. See outputs/research/robustness.csv for sentiment scores.
+نتائج اختبار اللهجة التونسية,External test / اختبار اللهجة التونسية,True,True,True,True,Qwen · verified extract,العينة الخارجية فيها 300 تعليق تونسي من TUNIZI. فشل الموديل v2 في تصنيف مشاعر العينة، ومعظم توقعاته كانت محايدة رغم إن التصنيفات الأصلية إيجابية وسلبية فقط.
+How did TUNIZI perform?,External test / اختبار اللهجة التونسية,True,True,True,True,Qwen · verified extract,The external set contains 300 Tunisian comments from TUNIZI. The v2 model scored zero correct sentiment predictions and mostly returned neutral on this binary dataset.
+نتائج تجربة التبديل,Switching study results / نتائج تجربة التبديل,True,True,True,True,Qwen · verified extract,جرّبنا 5 نسب تبديل على 350 تغريدة. عند استبدال كل الكلمات المؤهلة تراجع مؤشر المشاعر 4.29 نقطة للنسخة المعدّلة و1.21 نقطة لنسخة v2.
+What are the switching study results?,Switching study results / نتائج تجربة التبديل,False,False,True,False,Qwen · verified extract,The experiment translates different fractions of eligible words into English. See outputs/research/robustness.csv for sentiment scores.
+إعدادات التدريب للنسخة الثانية,V2 tuning / إعدادات التدريب,True,True,True,True,Qwen · verified extract,اختار التحقق معدل تعلم 0.00001 من ثلاثة معدلات. حققت v2 على الاختبار 91.79% لتحديد اللغة و56.52% للمشاعر بمقياس Macro-F1.
+What learning rate was selected for V2?,V2 tuning / إعدادات التدريب,True,True,True,True,Qwen · verified extract,"On the test set, v2 reached 91.79% language and 56.52% sentiment macro-F1."
+الطقس النهارده,,True,True,True,True,No match,المعلومة دي مش موجودة في دليل التطبيق.
+What is tomorrow's weather?,,True,True,True,True,No match,I couldn't find that in the app guide.
+وطريقته,Franco / تطبيع الفرانكو,True,True,True,True,Qwen · verified extract,القاموس محدود والكلمات المجهولة ممكن تفضل زي ما هي.
+and how?,Franco / تطبيع الفرانكو,True,True,True,True,Qwen · verified extract,The dictionary leaves unknown words largely unchanged.

@@ -1,0 +1,16 @@
+model,cue,mean,sum,count
+joint,all,0.2531437944231821,463,1829
+joint,emoji,0.5454545454545454,6,11
+joint,negation,0.3227848101265823,51,158
+joint,sarcasm candidate,0.5,2,4
+joint,stretch,0.42592592592592593,23,54
+scratch,all,0.27446692181519955,502,1829
+scratch,emoji,0.45454545454545453,5,11
+scratch,negation,0.41139240506329117,65,158
+scratch,sarcasm candidate,0.25,1,4
+scratch,stretch,0.3333333333333333,18,54
+separate,all,0.24166211044286495,442,1829
+separate,emoji,0.45454545454545453,5,11
+separate,negation,0.33544303797468356,53,158
+separate,sarcasm candidate,0.25,1,4
+separate,stretch,0.35185185185185186,19,54

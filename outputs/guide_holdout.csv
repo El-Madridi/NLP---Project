@@ -1,0 +1,21 @@
+question,expected,top1,required_facts,grounded,answer,mode
+What format should my CSV upload use?,Batch analysis / تحليل الملفات,True,True,True,"Select models, click Analyze and download results. Upload UTF-8 TXT with one sentence per line or CSV with a text column. The limit is 50 rows.",Qwen evidence ordering
+هل ممكن رفع ملف TXT؟,Batch analysis / تحليل الملفات,True,True,True,ارفع ملف UTF-8 بصيغة TXT بسطر لكل جملة أو CSV بعمود text. اختر الموديلات واضغط Analyze ثم نزّل النتائج. الحد 50 سطرًا.,Qwen evidence ordering
+What model handles Egyptian comments?,Egyptian comments / تعليقات مصرية,True,True,True,EESA predicts sentiment only for mixed Egyptian comments. Test macro-F1 was 66.11% on its own test split.,Qwen evidence ordering
+محتاج اعرف تدريب طبقتين,Two layers / آخر طبقتين,True,True,True,نسخة Two layers تدرب آخر طبقتين ورأسي التصنيف. نختار البذرة الأعلى في Macro-F1 للمشاعر على بيانات التحقق.,Qwen evidence ordering
+What do token colors and arrows indicate?,Token colours / ألوان الكلمات,True,True,True,Badges show tokens and labels. An arrow marks a predicted switch between AR and EN across any OTHER tokens.,Qwen evidence ordering
+متى استخدم FINAL في تقييم الاتفاق؟,Evaluation files / ملفات الاتفاق,True,True,True,شغل notebooks/setup/Run_Evaluate.cmd بعد حفظ ملفي التصنيف المستقلين. راجع الاختلافات واحفظ النسخة المحسومة باسم labels_FINAL.jsonl ثم شغّله مجددًا.,Qwen evidence ordering
+Which languages do AR and EN denote?,Language labels / رموز اللغة,True,True,True,"AR covers Arabic and Franco, EN covers English, and OTHER covers names, symbols, punctuation and unresolved tokens.",Source excerpt
+How many subword tokens fit?,Length limits / حدود الطول,True,True,True,XLM-R also allows up to 256 subword tokens and can omit the end. The app uses at most 100 tokens.,Qwen evidence ordering
+ليه الثقة مش مضمونة؟,Confidence / الثقة,True,True,True,الدرجات ناتج Softmax وغير معايرة. الدرجة العالية لا تضمن صحة التصنيف.,Qwen evidence ordering
+Does Franco support numbers in spellings?,Franco / تطبيع الفرانكو,True,True,True,Select XLM-R v2 to normalize spellings such as 3ayez and 7aga and reduce stretched letters. The dictionary leaves unknown words largely unchanged.,Qwen evidence ordering
+Who won the world cup?,,True,True,True,I couldn't find that in the app guide.,No match
+ما عاصمة اليابان؟,,True,True,True,المعلومة دي مش موجودة في دليل التطبيق.,No match
+What datasets are used? How does Franco normalization work?,Sources / البيانات,True,True,True,"Tunisian TUNIZI comments form an external evaluation set. EESA supplies the separate Egyptian mixed-language sentiment experiment. Sabty supplies language tags and ASTD supplies sentiment.
+
+Select XLM-R v2 to normalize spellings such as 3ayez and 7aga and reduce stretched letters. The dictionary leaves unknown words largely unchanged.",Qwen evidence ordering / Qwen evidence ordering
+كيف اشغل التطبيق؟ ازاي اقارن الموديلات؟,Run the app / تشغيل التطبيق,True,True,True,"من مجلد المشروع شغّل python app.py أو افتح notebooks/setup/Run_Demo.cmd. اختار الموديلات واكتب النص واضغط Analyze.
+
+من Compare models اختار أكثر من موديل ثم اضغط Analyze عشان تشوف نتائجهم لنفس النص جنب بعض.",Qwen evidence ordering / Source excerpt
+Which files hold final agreement decisions?,Evaluation files / ملفات الاتفاق,True,True,True,"Run notebooks/setup/Run_Evaluate.cmd after saving two independent files. Resolve disagreements, save labels_FINAL.jsonl and run it again.",Qwen evidence ordering
+How are two layers chosen?,Two layers / آخر طبقتين,True,True,True,Two layers tunes the last two layers and both heads. Validation sentiment macro-F1 determines the seed.,Qwen evidence ordering

@@ -1,0 +1,8 @@
+question,answer,status,verified
+Which datasets are used? How does Franco normalization work?,"Tunisian TUNIZI comments form an external evaluation set. EESA supplies the separate Egyptian mixed-language sentiment experiment. Sabty supplies language tags and ASTD supplies sentiment.
+
+Select XLM-R v2 to normalize spellings such as 3ayez and 7aga and reduce stretched letters. The dictionary leaves unknown words largely unchanged.",Full evidence fallback,True
+ازاي اشغل التطبيق؟ ازاي اقارن الموديلات؟,"من مجلد المشروع شغّل python app.py أو افتح notebooks/setup/Run_Demo.cmd. اختار الموديلات واكتب النص واضغط Analyze.
+
+من Compare models اختار أكثر من موديل ثم اضغط Analyze عشان تشوف نتائجهم لنفس النص جنب بعض.",Full evidence fallback,True
+How many subword tokens fit?,The app uses at most 100 tokens. XLM-R also allows up to 256 subword tokens and can omit the end.,Full evidence fallback,True

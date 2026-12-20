@@ -1,0 +1,11 @@
+run,common_tokens,macro_f1
+outputs\scratch\full,4164,0.7713118903518269
+outputs\scratch\no_chars,4164,0.743769031514692
+outputs\scratch\no_norm,4164,0.7874563549946858
+outputs\separate\full,4164,0.9219436860192457
+outputs\separate\no_chars,4164,0.9200451508410769
+outputs\separate\no_norm,4164,0.9264184713644457
+outputs\multi\full,4164,0.9178058285057226
+outputs\multi\no_chars,4164,0.9146274633131521
+outputs\multi\no_norm,4164,0.9224818715619607
+outputs\tuning\scratch_lr001,4164,0.8381592889044449

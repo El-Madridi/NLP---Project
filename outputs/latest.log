@@ -1,0 +1,436 @@
+Running sources.py
+Running prepare_data.py
+{'train': {'rows': 7219, 'tags': Counter({'AR': 13565, 'EN': 4879, 'OTHER': 3122}), 'sentiments': Counter({'neutral': 4010, 'negative': 1012, 'positive': 481}), 'sources': Counter({'ASTD': 5503, 'Sabty': 1716}), 'over100': 12}, 'validation': {'rows': 2201, 'tags': Counter({'AR': 2974, 'EN': 1102, 'OTHER': 678}), 'sentiments': Counter({'neutral': 1336, 'negative': 336, 'positive': 159}), 'sources': Counter({'ASTD': 1831, 'Sabty': 370}), 'over100': 1}, 'test': {'rows': 2184, 'tags': Counter({'AR': 2779, 'EN': 903, 'OTHER': 527}), 'sentiments': Counter({'neutral': 1334, 'negative': 336, 'positive': 159}), 'sources': Counter({'ASTD': 1829, 'Sabty': 355}), 'over100': 3}} Counter({'raw_obj': 6691, 'raw_neg': 1684, 'raw_neutral': 832, 'raw_pos': 799, 'segmented_words': 777, 'duplicates_removed': 65, 'excluded_conflicts_or_overlap': 12})
+Running train.py --data data/real.jsonl --model scratch --batch 32 --epochs 6 --output outputs/scratch/full
+tag 1 0.7794638295195663 0.6704137644669258
+tag 2 0.5990110300082314 0.5364021140434991
+tag 3 0.5189552117479054 0.5082474243819312
+tag 4 0.45747469294165966 0.4632656448732741
+tag 5 0.41056403734072594 0.47405498748108066
+tag 6 0.36552575352392586 0.484163505344025
+sent 1 0.7404074494500344 0.7111939428478952
+sent 2 0.6962143793314907 0.7098511456466645
+sent 3 0.6385415823659354 0.7390112499602176
+sent 4 0.5703951712198828 0.7866848976087336
+sent 5 0.473151265253441 0.8786107283807856
+Running train.py --data data/real.jsonl --model scratch --batch 32 --epochs 6 --output outputs/scratch/no_norm --no-norm
+tag 1 0.7798433866029624 0.6374949494386202
+tag 2 0.5792822587062774 0.570519944762852
+tag 3 0.496539989207299 0.5580980453081115
+tag 4 0.4396176387580237 0.5463103433885622
+tag 5 0.3943743025660146 0.4694791165373679
+tag 6 0.3544836841931874 0.47188852084753485
+sent 1 0.7413243242833434 0.751607839882797
+sent 2 0.6946038853444122 0.7337055616141798
+sent 3 0.6381086720762612 0.7313825641089876
+sent 4 0.5676237130390391 0.8231659602558984
+sent 5 0.46793130371064984 0.876882501601652
+sent 6 0.3736056507381118 0.9937733496426885
+Running train.py --data data/real.jsonl --model scratch --batch 32 --epochs 6 --output outputs/scratch/no_chars --no-chars
+tag 1 0.8660185497803696 0.749054885898131
+tag 2 0.7096940842480391 0.6546865833097123
+tag 3 0.6235629354561959 0.6270814752724481
+tag 4 0.5509726275944066 0.5674420414369987
+tag 5 0.4893920262892016 0.5535231145321821
+tag 6 0.43352129321470706 0.5261971119031135
+sent 1 0.7442925094301736 0.7349093340902886
+sent 2 0.6984831625042277 0.7196365188276227
+sent 3 0.6420141335684408 0.7365296168577339
+sent 4 0.5548526772082816 0.7896614203617132
+sent 5 0.4465530980246383 0.9106215937810801
+Running train.py --data data/real.jsonl --model scratch --batch 32 --epochs 6 --output outputs/tuning/scratch_lr001 --lr 0.001
+tag 1 0.8068049979520876 0.6261694261311077
+tag 2 0.5310827461236456 0.4775362102091815
+tag 3 0.41107532867627394 0.42298889603673107
+tag 4 0.33532662621517995 0.3982843722940798
+tag 5 0.2657604874465718 0.3745703386428686
+tag 6 0.2123317943864908 0.38351023937834655
+sent 1 0.7423958059183017 0.7239917137790807
+sent 2 0.6752571232769894 0.7539034159960869
+sent 3 0.5451923912489564 0.8595685713737796
+sent 4 0.36060205284474267 0.9641530672622339
+Running train_top.py
+Device cuda
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+outputs\separate\full tag 1 0.5222244306333412 0.29669839585036123
+outputs\separate\full tag 2 0.2684077609255839 0.20966455459192418
+outputs\separate\full tag 3 0.20752381360224023 0.18168940420418292
+outputs\separate\full tag 4 0.17955939017442207 0.17087181427639211
+outputs\separate\full tag 5 0.15837409325846044 0.16625196404206655
+outputs\separate\full sent 1 0.737729304967177 0.672204343169716
+outputs\separate\full sent 2 0.6376042755088134 0.578528878729178
+outputs\separate\full sent 3 0.593159058127385 0.6260632317551884
+outputs\separate\full sent 4 0.5817447851597992 0.5927199692364146
+outputs\multi\full joint 1 1.1381441073134024 0.8567885210912123
+outputs\multi\full joint 2 0.8709467309991941 0.7857186473565914
+outputs\multi\full joint 3 0.7983773093119627 0.7966826170060419
+outputs\multi\full joint 4 0.7556827696347094 0.7728105069434973
+outputs\multi\full joint 5 0.7238906316660852 0.8263507228361398
+outputs\separate\no_chars tag 1 0.6439800367909915 0.3130615852322163
+outputs\separate\no_chars tag 2 0.2804170824892755 0.21810406498002793
+outputs\separate\no_chars tag 3 0.21494454819321973 0.19199066065555132
+outputs\separate\no_chars tag 4 0.18377998577514298 0.18047158483261047
+outputs\separate\no_chars tag 5 0.16162040717722234 0.1722208186811195
+outputs\separate\no_chars sent 1 0.7554450058490824 0.6530165700948936
+outputs\separate\no_chars sent 2 0.6391753734468699 0.5754056521154766
+outputs\separate\no_chars sent 3 0.5936984922286708 0.6458530228102812
+outputs\separate\no_chars sent 4 0.5857738818598947 0.5896800117763518
+outputs\multi\no_chars joint 1 1.196227192552099 0.8699665308454276
+outputs\multi\no_chars joint 2 0.8679331907799065 0.7890592887531381
+outputs\multi\no_chars joint 3 0.8032983036721025 0.7745390050068395
+outputs\multi\no_chars joint 4 0.7603882079839298 0.7901364552070097
+outputs\multi\no_chars joint 5 0.7276080815767101 0.8351775089967437
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+outputs\separate\no_norm tag 1 0.5046868948850095 0.2836287103607493
+outputs\separate\no_norm tag 2 0.26219779160956863 0.20629226243639265
+outputs\separate\no_norm tag 3 0.20499371145882983 0.1868872925139409
+outputs\separate\no_norm tag 4 0.17592051954242136 0.17014315157996732
+outputs\separate\no_norm tag 5 0.15478627338536702 0.16521497145908037
+outputs\separate\no_norm sent 1 0.737722517121343 0.6721717421960336
+outputs\separate\no_norm sent 2 0.637580274040864 0.5785541461504984
+outputs\separate\no_norm sent 3 0.5930918007791205 0.6274019384045604
+outputs\separate\no_norm sent 4 0.5818534350581501 0.5931276480790892
+outputs\multi\no_norm joint 1 1.1347190583568347 0.8632325388074102
+outputs\multi\no_norm joint 2 0.8726041261810265 0.7873239854524465
+outputs\multi\no_norm joint 3 0.800782947316717 0.7702077205941348
+outputs\multi\no_norm joint 4 0.758624613930732 0.7622356129445315
+outputs\multi\no_norm joint 5 0.7318208016276955 0.79645319757583
+Running analyze.py --data data/real.jsonl
+Samples 11604 over 100 16
+outputs\scratch\full\tag_tags unscored tokens 43
+outputs\scratch\no_chars\tag_tags unscored tokens 43
+outputs\scratch\no_norm\tag_tags unscored tokens 43
+outputs\separate\full\tag_tags unscored tokens 45
+outputs\separate\no_chars\tag_tags unscored tokens 45
+outputs\separate\no_norm\tag_tags unscored tokens 45
+outputs\multi\full\joint_tags unscored tokens 45
+outputs\multi\no_chars\joint_tags unscored tokens 45
+outputs\multi\no_norm\joint_tags unscored tokens 45
+Running summarize_runs.py
+Running verify_comparison.py
+outputs\scratch\full 4164 0.755222
+outputs\scratch\no_chars 4164 0.742565
+outputs\scratch\no_norm 4164 0.77105
+outputs\separate\full 4164 0.921944
+outputs\separate\no_chars 4164 0.920045
+outputs\separate\no_norm 4164 0.926418
+outputs\multi\full 4164 0.917806
+outputs\multi\no_chars 4164 0.914627
+outputs\multi\no_norm 4164 0.922482
+outputs\tuning\scratch_lr001 4164 0.82061
+Running balance.py
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+validation macro-F1 0.5467664043584509
+outputs\balance\0.5 joint 1 1.4154067039403673 0.8870977841286136
+validation macro-F1 0.5890650987430909
+outputs\balance\0.5 joint 2 1.0599782242545914 0.8168967809972881
+validation macro-F1 0.5810078116586728
+outputs\balance\0.5 joint 3 0.9886616872806709 0.9434368779756569
+validation macro-F1 0.5644969161089802
+outputs\balance\0.5 joint 4 0.933368436221212 0.825381484684824
+validation macro-F1 0.5499942358746402
+outputs\balance\1.0 joint 1 1.485242489192864 1.039519486607958
+validation macro-F1 0.5776298774575471
+outputs\balance\1.0 joint 2 1.1574082896402287 0.9392596726497701
+validation macro-F1 0.5086595581306251
+outputs\balance\1.0 joint 3 1.0783922190386215 1.2277906928375488
+validation macro-F1 0.5600673365362638
+outputs\balance\1.0 joint 4 1.0110637423295215 0.9302119674464189
+validation macro-F1 0.3378215169200675
+outputs\balance\0.0 joint 1 1.196227192552099 0.8699665308454276
+validation macro-F1 0.5103503795507015
+outputs\balance\0.0 joint 2 0.8679331907799065 0.7890592887531381
+validation macro-F1 0.594169417820048
+outputs\balance\0.0 joint 3 0.8032983036721025 0.7745390050068395
+validation macro-F1 0.5206432062809406
+outputs\balance\0.0 joint 4 0.7603882079839298 0.7901364552070097
+validation macro-F1 0.4427079295733079
+outputs\balance\0.0 joint 5 0.7276080815767101 0.8351775089967437
+0.0 0.5607273560369512 0.9146274633131521
+Running tune_sentiment.py
+Encoded 0 3660
+Encoded 1024 3660
+Encoded 2048 3660
+Encoded 3072 3660
+0.0 {'0.0': {'validation': 0.6137798428535461, 'offsets': [0.0, 0.0, 1.0]}, '0.5': {'validation': 0.6030821800231934, 'offsets': [0.4000000059604645, 0.0, 0.20000000298023224]}, '1.0': {'validation': 0.5950013399124146, 'offsets': [-0.4000000059604645, 0.0, -0.800000011920929]}}
+{'negative': {'precision': 0.5545171339563862, 'recall': 0.5297619047619048, 'f1-score': 0.5418569254185692, 'support': 336.0}, 'neutral': {'precision': 0.8381322957198444, 'recall': 0.8073463268365817, 'f1-score': 0.8224513172966781, 'support': 1334.0}, 'positive': {'precision': 0.3542600896860987, 'recall': 0.4968553459119497, 'f1-score': 0.41361256544502617, 'support': 159.0}, 'accuracy': 0.7293603061782394, 'macro avg': {'precision': 0.5823031731207764, 'recall': 0.6113211925034787, 'f1-score': 0.5926402693867578, 'support': 1829.0}, 'weighted avg': {'precision': 0.7439658795843126, 'recall': 0.7293603061782394, 'f1-score': 0.7353627020886643, 'support': 1829.0}}
+Running tune_v2.py
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+validation macro-F1 0.2873999157184998
+outputs\xlmr_v2\1e-05 joint 1 1.315139190392545 0.9855652276454396
+validation macro-F1 0.4158961064546171
+outputs\xlmr_v2\1e-05 joint 2 0.944118312261242 0.8460413313044276
+validation macro-F1 0.4193494122314116
+outputs\xlmr_v2\1e-05 joint 3 0.8636864728969196 0.800868452688824
+validation macro-F1 0.4011692977092864
+outputs\xlmr_v2\1e-05 joint 4 0.8148185227087643 0.846841179688768
+validation macro-F1 0.5680476172942437
+outputs\xlmr_v2\1e-05 joint 5 0.7777743189840217 0.7745583127549802
+validation macro-F1 0.38668894583564367
+outputs\xlmr_v2\2e-05 joint 1 1.2122594056910763 0.8732256433287382
+validation macro-F1 0.47113649215100656
+outputs\xlmr_v2\2e-05 joint 2 0.8740946425471061 0.7979017735897385
+validation macro-F1 0.4674598165984419
+outputs\xlmr_v2\2e-05 joint 3 0.8048823812924475 0.7664485545131607
+validation macro-F1 0.46434331598028006
+outputs\xlmr_v2\2e-05 joint 4 0.7622182442196523 0.8315387555045695
+validation macro-F1 0.49040215725744196
+outputs\xlmr_v2\4e-05 joint 1 1.120665014331103 0.8130888146189047
+validation macro-F1 0.529162179270067
+outputs\xlmr_v2\4e-05 joint 2 0.8270097143745796 0.7867248152475904
+validation macro-F1 0.5161866224836597
+outputs\xlmr_v2\4e-05 joint 3 0.7593862922134186 0.7658786513991064
+validation macro-F1 0.5189607165582169
+outputs\xlmr_v2\4e-05 joint 4 0.7115323193719768 0.8318616375799571
+{'token_f1': 0.9179368082686482, 'sentiment_f1': 0.5651701739267413, 'shared_encoding_seconds': 32.14100000000326, 'evaluation_seconds': 2.4219999999913853, 'selected_lr': 1e-05, 'training': {'validation_f1': 0.5680476172942437, 'weights': [1.0, 1.0, 1.0], 'seconds': 56.828000000008615}, 'classes': {'negative': {'precision': 0.6212765957446809, 'recall': 0.43452380952380953, 'f1-score': 0.51138353765324, 'support': 336.0}, 'neutral': {'precision': 0.8034643570952699, 'recall': 0.904047976011994, 'f1-score': 0.8507936507936508, 'support': 1334.0}, 'positive': {'precision': 0.45161290322580644, 'recall': 0.2641509433962264, 'f1-score': 0.3333333333333333, 'support': 159.0}, 'accuracy': 0.762165117550574, 'macro avg': {'precision': 0.6254512853552524, 'recall': 0.5342409096440099, 'f1-score': 0.5651701739267413, 'support': 1829.0}, 'weighted avg': {'precision': 0.7394077857562635, 'recall': 0.762165117550574, 'f1-score': 0.7434574077693924, 'support': 1829.0}}}
+Running extended.py
+Encoded 11604
+{'mode': 'control', 'seed': 42, 'best_epoch': 3, 'validation_f1': 0.594169417820048, 'loss': 0.777546226978302, 'sentiment_f1': 0.5607273560369512, 'token_f1': 0.9146274633131521, 'seconds': 58.467584599973634, 'peak_gpu_mb': 384.78515625}
+{'mode': 'focal', 'seed': 42, 'best_epoch': 3, 'validation_f1': 0.5876302173406897, 'loss': 0.8011040091514587, 'sentiment_f1': 0.5842331472212626, 'token_f1': 0.9138671418279819, 'seconds': 119.39573000001837, 'peak_gpu_mb': 385.15478515625}
+{'mode': 'sampling', 'seed': 42, 'best_epoch': 3, 'validation_f1': 0.5915263256131152, 'loss': 0.8573427200317383, 'sentiment_f1': 0.5894974724592216, 'token_f1': 0.9093353179210258, 'seconds': 63.86437379999552, 'peak_gpu_mb': 385.560546875}
+{'mode': 'two_layers', 'seed': 42, 'best_epoch': 3, 'validation_f1': 0.5951920706602245, 'loss': 0.7406535744667053, 'sentiment_f1': 0.5760893695153219, 'token_f1': 0.9198829864209381, 'seconds': 87.50432399997953, 'peak_gpu_mb': 635.208984375}
+{'mode': 'control', 'seed': 43, 'best_epoch': 5, 'validation_f1': 0.6066289555733383, 'loss': 0.7783619165420532, 'sentiment_f1': 0.5756255291103556, 'token_f1': 0.9207211748483263, 'seconds': 58.3998680000077, 'peak_gpu_mb': 386.728515625}
+{'mode': 'focal', 'seed': 43, 'best_epoch': 3, 'validation_f1': 0.5868999128581477, 'loss': 0.7801720499992371, 'sentiment_f1': 0.5774318733973481, 'token_f1': 0.9145851051864756, 'seconds': 57.12179289999767, 'peak_gpu_mb': 386.728515625}
+{'mode': 'sampling', 'seed': 43, 'best_epoch': 1, 'validation_f1': 0.5542757101082709, 'loss': 1.0075286626815796, 'sentiment_f1': 0.5406939349429606, 'token_f1': 0.8953717371956517, 'seconds': 37.42311040000641, 'peak_gpu_mb': 385.39794921875}
+{'mode': 'two_layers', 'seed': 43, 'best_epoch': 4, 'validation_f1': 0.6273845237635788, 'loss': 0.7596054077148438, 'sentiment_f1': 0.5970630322507022, 'token_f1': 0.9256309161889201, 'seconds': 90.85546170000453, 'peak_gpu_mb': 636.5537109375}
+{'mode': 'control', 'seed': 44, 'best_epoch': 5, 'validation_f1': 0.5998660651896289, 'loss': 0.7555045485496521, 'sentiment_f1': 0.5737658755386659, 'token_f1': 0.9190175486164875, 'seconds': 65.87399279998499, 'peak_gpu_mb': 385.96484375}
+{'mode': 'focal', 'seed': 44, 'best_epoch': 5, 'validation_f1': 0.5791301734862903, 'loss': 0.7912425994873047, 'sentiment_f1': 0.5572517932016902, 'token_f1': 0.9220640479664347, 'seconds': 56.50586010000552, 'peak_gpu_mb': 385.96484375}
+{'mode': 'sampling', 'seed': 44, 'best_epoch': 3, 'validation_f1': 0.5632055864243019, 'loss': 0.9227139949798584, 'sentiment_f1': 0.5731308841853539, 'token_f1': 0.9148952998208734, 'seconds': 60.03658220000216, 'peak_gpu_mb': 385.091796875}
+{'mode': 'two_layers', 'seed': 44, 'best_epoch': 5, 'validation_f1': 0.5961165534694693, 'loss': 0.8187447786331177, 'sentiment_f1': 0.5870762536344072, 'token_f1': 0.923755602142536, 'seconds': 89.77341669998714, 'peak_gpu_mb': 635.7001953125}
+Running egypt.py
+Counter({'input': 4100, 'train': 2451, 'validation': 811, 'test': 810, 'excluded_conflicts': 18, 'duplicate': 10, 'possible_arabizi': 4})
+Encoded 0 4072
+Encoded 1024 4072
+Encoded 2048 4072
+Encoded 3072 4072
+validation macro-F1 0.5895037105751392
+outputs\egypt sent 1 0.968706769877091 0.8388506304909062
+validation macro-F1 0.709392339648821
+outputs\egypt sent 2 0.7441409736300234 0.6761570941064272
+validation macro-F1 0.7430841968920362
+outputs\egypt sent 3 0.6375444055041309 0.6194520096596602
+validation macro-F1 0.7535540100583994
+outputs\egypt sent 4 0.5729302632375816 0.6238299086414342
+validation macro-F1 0.739553975856368
+outputs\egypt sent 5 0.5394838442854957 0.6371698532386714
+before {'precision': 0.6328626316882442, 'recall': 0.5461179594187207, 'f1-score': 0.5144673960177425, 'support': 810.0}
+eesa {'precision': 0.684385653325312, 'recall': 0.6565992350253044, 'f1-score': 0.6611155265099092, 'support': 810.0}
+Running suite.py
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+outputs\suite\v3_full joint 1 1.1426735053294497 0.8830970526313814
+outputs\suite\v3_full joint 2 0.8676947922130992 0.7904296131857507
+outputs\suite\v3_full joint 3 0.8076184832753541 0.8001745579294869
+outputs\suite\v3_full joint 4 0.7624616299015528 0.79079367117981
+outputs\suite\v3_no_chars joint 1 1.2012945410173725 0.8903662607810754
+outputs\suite\v3_no_chars joint 2 0.8771824013054381 0.7907535302424822
+outputs\suite\v3_no_chars joint 3 0.8143738621217725 0.8360122578961313
+outputs\suite\v3_no_chars joint 4 0.7686389912874756 0.780771990293506
+outputs\suite\v3_no_chars joint 5 0.7350693276494911 0.8017573129702105
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+outputs\suite\raw_full joint 1 1.1347190583568347 0.8632325388074102
+outputs\suite\raw_full joint 2 0.8726041261810265 0.7873239854524465
+outputs\suite\raw_full joint 3 0.800782947316717 0.7702077205941348
+outputs\suite\raw_full joint 4 0.758624613930732 0.7622356129445315
+outputs\suite\raw_full joint 5 0.7318208016276955 0.79645319757583
+outputs\suite\raw_no_chars joint 1 1.197142297559183 0.8606162899312394
+outputs\suite\raw_no_chars joint 2 0.8670075624442806 0.7731942673469961
+outputs\suite\raw_no_chars joint 3 0.7947177268983132 0.7784875796485631
+outputs\suite\raw_no_chars joint 4 0.7618136504366959 0.7788782711386317
+Traceback (most recent call last):
+  File "D:\Assignments & Pro\Project\.retrain\suite.py", line 106, in <module>
+    main()
+  File "D:\Assignments & Pro\Project\.retrain\suite.py", line 66, in main
+    cache, last, seconds = prepare(rows, norm)
+                           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.retrain\train_top.py", line 25, in prepare
+    base = AutoModel.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\modeling_utils.py", line 5316, in _load_pretrained_model
+    load_state_dict(checkpoint_files[0], map_location="meta", weights_only=weights_only).keys()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\modeling_utils.py", line 484, in load_state_dict
+    with safe_open(checkpoint_file, framework="pt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: The paging file is too small for this operation to complete. (os error 1455)
+Traceback (most recent call last):
+  File "D:\Assignments & Pro\Project\.retrain\pipeline.py", line 134, in <module>
+    train()
+  File "D:\Assignments & Pro\Project\.retrain\pipeline.py", line 120, in train
+    run(step + ".py")
+  File "D:\Assignments & Pro\Project\.retrain\pipeline.py", line 20, in run
+    subprocess.run([sys.executable, "-u", *args], env=env, check=True)
+  File "C:\Users\El-Madridi\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\Assignments & Pro\\Project\\.rebuild\\.venv311\\Scripts\\python.exe', '-u', 'suite.py']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "D:\Assignments & Pro\Project\.retrain\suite.py", line 127, in <module>
+    main()
+  File "D:\Assignments & Pro\Project\.retrain\suite.py", line 42, in main
+    from train_top import prepare, fit, load
+  File "D:\Assignments & Pro\Project\.retrain\train_top.py", line 12, in <module>
+    from transformers import AutoTokenizer, AutoModel
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\__init__.py", line 27, in <module>
+    from . import dependency_versions_check
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\dependency_versions_check.py", line 16, in <module>
+    from .utils.versions import require_version, require_version_core
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\utils\__init__.py", line 24, in <module>
+    from .auto_docstring import (
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\transformers\utils\auto_docstring.py", line 22, in <module>
+    import regex as re
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\regex\__init__.py", line 1, in <module>
+    import regex._main
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\regex\_main.py", line 430, in <module>
+    from regex import _regex_core
+  File "D:\Assignments & Pro\Project\.rebuild\.venv311\Lib\site-packages\regex\_regex_core.py", line 21, in <module>
+    from regex import _regex
+ImportError: DLL load failed while importing _regex: An Application Control policy has blocked this file.
+Traceback (most recent call last):
+  File "D:\Assignments & Pro\Project\.retrain\suite.py", line 127, in <module>
+    main()
+  File "D:\Assignments & Pro\Project\.retrain\suite.py", line 31, in main
+    subprocess.run([sys.executable, "-u", __file__, group], check=True)
+  File "C:\Users\El-Madridi\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\Assignments & Pro\\Project\\.rebuild\\.venv311\\Scripts\\python.exe', '-u', 'D:\\Assignments & Pro\\Project\\.retrain\\suite.py', 'v3']' returned non-zero exit status 1.
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+outputs\suite\v3_full joint 1 1.1426735053294497 0.8830970526313814
+outputs\suite\v3_full joint 2 0.8676947922130992 0.7904296131857507
+outputs\suite\v3_full joint 3 0.8076184832753541 0.8001745579294869
+outputs\suite\v3_full joint 4 0.7624616299015528 0.79079367117981
+outputs\suite\v3_no_chars joint 1 1.2012945410173725 0.8903662607810754
+outputs\suite\v3_no_chars joint 2 0.8771824013054381 0.7907535302424822
+outputs\suite\v3_no_chars joint 3 0.8143738621217725 0.8360122578961313
+outputs\suite\v3_no_chars joint 4 0.7686389912874756 0.780771990293506
+outputs\suite\v3_no_chars joint 5 0.7350693276494911 0.8017573129702105
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+outputs\suite\raw_full joint 1 1.1347190583568347 0.8632325388074102
+outputs\suite\raw_full joint 2 0.8726041261810265 0.7873239854524465
+outputs\suite\raw_full joint 3 0.800782947316717 0.7702077205941348
+outputs\suite\raw_full joint 4 0.758624613930732 0.7622356129445315
+outputs\suite\raw_full joint 5 0.7318208016276955 0.79645319757583
+outputs\suite\raw_no_chars joint 1 1.197142297559183 0.8606162899312394
+outputs\suite\raw_no_chars joint 2 0.8670075624442806 0.7731942673469961
+outputs\suite\raw_no_chars joint 3 0.7947177268983132 0.7784875796485631
+outputs\suite\raw_no_chars joint 4 0.7618136504366959 0.7788782711386317
+Encoded 0 11604
+Encoded 1024 11604
+Encoded 2048 11604
+Encoded 3072 11604
+Encoded 4096 11604
+Encoded 5120 11604
+Encoded 6144 11604
+Encoded 7168 11604
+Encoded 8192 11604
+Encoded 9216 11604
+Encoded 10240 11604
+Encoded 11264 11604
+outputs\suite\v2_full joint 1 1.1499903390781046 0.8713928762931122
+outputs\suite\v2_full joint 2 0.8727716764858776 0.7961298012053941
+outputs\suite\v2_full joint 3 0.8042792342283134 0.7610765564402928
+outputs\suite\v2_full joint 4 0.7569197975887845 0.8006288913259517
+outputs\suite\v2_full joint 5 0.7203613984809626 0.7937875445102065
+Traceback (most recent call last):
+  File "D:\Assignments & Pro\Project\.retrain\suite.py", line 127, in <module>
+    main()
+  File "D:\Assignments & Pro\Project\.retrain\suite.py", line 31, in main
+    subprocess.run([sys.executable, "-u", __file__, group], check=True)
+  File "C:\Users\El-Madridi\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\Assignments & Pro\\Project\\.venv311\\Scripts\\python.exe', '-u', 'D:\\Assignments & Pro\\Project\\.retrain\\suite.py', 'v2']' returned non-zero exit status 3221225477.

@@ -1,0 +1,151 @@
+split,method,question,expected,top1,top3,returned
+development,tfidf,ازاي اشغل التطبيق,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+development,semantic,ازاي اشغل التطبيق,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+development,hybrid,ازاي اشغل التطبيق,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+development,tfidf,How do I launch the app,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+development,semantic,How do I launch the app,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+development,hybrid,How do I launch the app,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+development,tfidf,    ازاي اقارن الموديلات,Compare / المقارنة,True,True,['Compare / المقارنة']
+development,semantic,    ازاي اقارن الموديلات,Compare / المقارنة,True,True,"['Compare / المقارنة', 'Sentiment performance / أفضل نتيجة مشاعر', 'Evaluation files / ملفات الاتفاق']"
+development,hybrid,    ازاي اقارن الموديلات,Compare / المقارنة,True,True,['Compare / المقارنة']
+development,tfidf,How do I compare models,Compare / المقارنة,True,True,['Compare / المقارنة']
+development,semantic,How do I compare models,Compare / المقارنة,True,True,['Compare / المقارنة']
+development,hybrid,How do I compare models,Compare / المقارنة,True,True,['Compare / المقارنة']
+development,tfidf,    رموز اللغة معناها إيه,Language labels / رموز اللغة,True,True,['Language labels / رموز اللغة']
+development,semantic,    رموز اللغة معناها إيه,Language labels / رموز اللغة,True,True,['Language labels / رموز اللغة']
+development,hybrid,    رموز اللغة معناها إيه,Language labels / رموز اللغة,True,True,['Language labels / رموز اللغة']
+development,tfidf,What does OTHER mean,Language labels / رموز اللغة,True,True,['Language labels / رموز اللغة']
+development,semantic,What does OTHER mean,Language labels / رموز اللغة,False,False,[]
+development,hybrid,What does OTHER mean,Language labels / رموز اللغة,True,True,['Language labels / رموز اللغة']
+development,tfidf,    يعني ايه مشاعر محايدة,Sentiment / المشاعر,True,True,['Sentiment / المشاعر']
+development,semantic,    يعني ايه مشاعر محايدة,Sentiment / المشاعر,True,True,"['Sentiment / المشاعر', 'Sentiment performance / أفضل نتيجة مشاعر', 'Egyptian comments / تعليقات مصرية']"
+development,hybrid,    يعني ايه مشاعر محايدة,Sentiment / المشاعر,True,True,['Sentiment / المشاعر']
+development,tfidf,Which sentiment classes exist,Sentiment / المشاعر,True,True,['Sentiment / المشاعر']
+development,semantic,Which sentiment classes exist,Sentiment / المشاعر,False,False,[]
+development,hybrid,Which sentiment classes exist,Sentiment / المشاعر,True,True,['Sentiment / المشاعر']
+development,tfidf,    هل الثقة احتمال دقيق,Confidence / الثقة,True,True,['Confidence / الثقة']
+development,semantic,    هل الثقة احتمال دقيق,Confidence / الثقة,True,True,['Confidence / الثقة']
+development,hybrid,    هل الثقة احتمال دقيق,Confidence / الثقة,True,True,['Confidence / الثقة']
+development,tfidf,Are confidence scores calibrated,Confidence / الثقة,True,True,['Confidence / الثقة']
+development,semantic,Are confidence scores calibrated,Confidence / الثقة,True,True,['Confidence / الثقة']
+development,hybrid,Are confidence scores calibrated,Confidence / الثقة,True,True,['Confidence / الثقة']
+development,tfidf,    ازاي احول الفرانكو,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,semantic,    ازاي احول الفرانكو,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,hybrid,    ازاي احول الفرانكو,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,tfidf,How does Franco normalization work,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,semantic,How does Franco normalization work,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,hybrid,How does Franco normalization work,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,tfidf,    حدود الطول كام كلمة,Length limits / حدود الطول,True,True,['Length limits / حدود الطول']
+development,semantic,    حدود الطول كام كلمة,Length limits / حدود الطول,True,True,['Length limits / حدود الطول']
+development,hybrid,    حدود الطول كام كلمة,Length limits / حدود الطول,True,True,['Length limits / حدود الطول']
+development,tfidf,What is the token limit,Length limits / حدود الطول,True,True,['Length limits / حدود الطول']
+development,semantic,What is the token limit,Length limits / حدود الطول,True,True,['Length limits / حدود الطول']
+development,hybrid,What is the token limit,Length limits / حدود الطول,True,True,['Length limits / حدود الطول']
+development,tfidf,    يعني ايه التدريب المشترك,Joint training / التدريب المشترك,True,True,['Joint training / التدريب المشترك']
+development,semantic,    يعني ايه التدريب المشترك,Joint training / التدريب المشترك,True,True,['Joint training / التدريب المشترك']
+development,hybrid,    يعني ايه التدريب المشترك,Joint training / التدريب المشترك,True,True,['Joint training / التدريب المشترك']
+development,tfidf,What is joint learning,Joint training / التدريب المشترك,False,True,"['V2 tuning / إعدادات التدريب', 'Joint training / التدريب المشترك']"
+development,semantic,What is joint learning,Joint training / التدريب المشترك,False,False,[]
+development,hybrid,What is joint learning,Joint training / التدريب المشترك,True,True,"['Joint training / التدريب المشترك', 'V2 tuning / إعدادات التدريب']"
+development,tfidf,    ايه افضل موديل للمشاعر,Sentiment performance / أفضل نتيجة مشاعر,True,True,['Sentiment performance / أفضل نتيجة مشاعر']
+development,semantic,    ايه افضل موديل للمشاعر,Sentiment performance / أفضل نتيجة مشاعر,True,True,"['Sentiment performance / أفضل نتيجة مشاعر', 'V2 tuning / إعدادات التدريب', 'Sentiment / المشاعر']"
+development,hybrid,    ايه افضل موديل للمشاعر,Sentiment performance / أفضل نتيجة مشاعر,True,True,['Sentiment performance / أفضل نتيجة مشاعر']
+development,tfidf,Best sentiment performance,Sentiment performance / أفضل نتيجة مشاعر,True,True,['Sentiment performance / أفضل نتيجة مشاعر']
+development,semantic,Best sentiment performance,Sentiment performance / أفضل نتيجة مشاعر,True,True,['Sentiment performance / أفضل نتيجة مشاعر']
+development,hybrid,Best sentiment performance,Sentiment performance / أفضل نتيجة مشاعر,True,True,"['Sentiment performance / أفضل نتيجة مشاعر', 'Sentiment / المشاعر']"
+development,tfidf,    ازاي نصنف العينة,Annotation / تصنيف الفريق,True,True,['Annotation / تصنيف الفريق']
+development,semantic,    ازاي نصنف العينة,Annotation / تصنيف الفريق,True,True,"['Annotation / تصنيف الفريق', 'Evaluation files / ملفات الاتفاق', 'Sources / البيانات']"
+development,hybrid,    ازاي نصنف العينة,Annotation / تصنيف الفريق,True,True,['Annotation / تصنيف الفريق']
+development,tfidf,How do team members annotate,Annotation / تصنيف الفريق,True,True,['Annotation / تصنيف الفريق']
+development,semantic,How do team members annotate,Annotation / تصنيف الفريق,False,False,[]
+development,hybrid,How do team members annotate,Annotation / تصنيف الفريق,True,True,['Annotation / تصنيف الفريق']
+development,tfidf,    مصادر البيانات ايه,Sources / البيانات,True,True,['Sources / البيانات']
+development,semantic,    مصادر البيانات ايه,Sources / البيانات,True,True,['Sources / البيانات']
+development,hybrid,    مصادر البيانات ايه,Sources / البيانات,True,True,"['Sources / البيانات', 'Evidence / إجابات المساعد']"
+development,tfidf,Which datasets are used,Sources / البيانات,True,True,['Sources / البيانات']
+development,semantic,Which datasets are used,Sources / البيانات,False,False,[]
+development,hybrid,Which datasets are used,Sources / البيانات,True,True,['Sources / البيانات']
+development,tfidf,    ايه تجربة البحث,Research / تجربة البحث,True,True,"['Research / تجربة البحث', 'Switching study results / نتائج تجربة التبديل']"
+development,semantic,    ايه تجربة البحث,Research / تجربة البحث,True,True,"['Research / تجربة البحث', 'Switching study results / نتائج تجربة التبديل', 'Sources / البيانات']"
+development,hybrid,    ايه تجربة البحث,Research / تجربة البحث,True,True,"['Research / تجربة البحث', 'Switching study results / نتائج تجربة التبديل']"
+development,tfidf,What is the research experiment,Research / تجربة البحث,True,True,"['Research / تجربة البحث', 'Additional models / النماذج الإضافية']"
+development,semantic,What is the research experiment,Research / تجربة البحث,False,False,[]
+development,hybrid,What is the research experiment,Research / تجربة البحث,True,True,['Research / تجربة البحث']
+development,tfidf,    نتائج اختبار اللهجة التونسية,External test / اختبار اللهجة التونسية,True,True,['External test / اختبار اللهجة التونسية']
+development,semantic,    نتائج اختبار اللهجة التونسية,External test / اختبار اللهجة التونسية,True,True,"['External test / اختبار اللهجة التونسية', 'Sources / البيانات', 'V2 tuning / إعدادات التدريب']"
+development,hybrid,    نتائج اختبار اللهجة التونسية,External test / اختبار اللهجة التونسية,True,True,"['External test / اختبار اللهجة التونسية', 'Switching study results / نتائج تجربة التبديل']"
+development,tfidf,How did TUNIZI perform,External test / اختبار اللهجة التونسية,False,True,"['Sources / البيانات', 'External test / اختبار اللهجة التونسية', 'Sentiment performance / أفضل نتيجة مشاعر']"
+development,semantic,How did TUNIZI perform,External test / اختبار اللهجة التونسية,False,False,[]
+development,hybrid,How did TUNIZI perform,External test / اختبار اللهجة التونسية,True,True,"['External test / اختبار اللهجة التونسية', 'Sources / البيانات']"
+development,tfidf,    نتائج تجربة التبديل,Switching study results / نتائج تجربة التبديل,True,True,"['Switching study results / نتائج تجربة التبديل', 'Research / تجربة البحث', 'Token colours / ألوان الكلمات']"
+development,semantic,    نتائج تجربة التبديل,Switching study results / نتائج تجربة التبديل,True,True,"['Switching study results / نتائج تجربة التبديل', 'Research / تجربة البحث', 'Sentiment performance / أفضل نتيجة مشاعر']"
+development,hybrid,    نتائج تجربة التبديل,Switching study results / نتائج تجربة التبديل,True,True,"['Switching study results / نتائج تجربة التبديل', 'Research / تجربة البحث', 'Token colours / ألوان الكلمات']"
+development,tfidf,What are the switching study results,Switching study results / نتائج تجربة التبديل,True,True,"['Switching study results / نتائج تجربة التبديل', 'Research / تجربة البحث', 'Compare / المقارنة']"
+development,semantic,What are the switching study results,Switching study results / نتائج تجربة التبديل,True,True,['Switching study results / نتائج تجربة التبديل']
+development,hybrid,What are the switching study results,Switching study results / نتائج تجربة التبديل,True,True,"['Switching study results / نتائج تجربة التبديل', 'Research / تجربة البحث', 'Compare / المقارنة']"
+development,tfidf,    إعدادات التدريب للنسخة الثانية,V2 tuning / إعدادات التدريب,True,True,['V2 tuning / إعدادات التدريب']
+development,semantic,    إعدادات التدريب للنسخة الثانية,V2 tuning / إعدادات التدريب,False,True,"['Two layers / آخر طبقتين', 'Joint training / التدريب المشترك', 'V2 tuning / إعدادات التدريب']"
+development,hybrid,    إعدادات التدريب للنسخة الثانية,V2 tuning / إعدادات التدريب,True,True,['V2 tuning / إعدادات التدريب']
+development,tfidf,What learning rate was selected for V2,V2 tuning / إعدادات التدريب,True,True,['V2 tuning / إعدادات التدريب']
+development,semantic,What learning rate was selected for V2,V2 tuning / إعدادات التدريب,True,True,['V2 tuning / إعدادات التدريب']
+development,hybrid,What learning rate was selected for V2,V2 tuning / إعدادات التدريب,True,True,['V2 tuning / إعدادات التدريب']
+development,tfidf,الطقس النهارده,,True,True,[]
+development,semantic,الطقس النهارده,,True,True,[]
+development,hybrid,الطقس النهارده,,True,True,[]
+development,tfidf,What is tomorrow's weather,,False,False,['Token colours / ألوان الكلمات']
+development,semantic,What is tomorrow's weather,,True,True,[]
+development,hybrid,What is tomorrow's weather,,True,True,[]
+development,tfidf,وطريقته تطبيع الفرانكو,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,semantic,وطريقته تطبيع الفرانكو,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,hybrid,وطريقته تطبيع الفرانكو,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,tfidf,and how Franco,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+development,semantic,and how Franco,Franco / تطبيع الفرانكو,False,False,[]
+development,hybrid,and how Franco,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+additional,tfidf,What format should my CSV upload use,Batch analysis / تحليل الملفات,True,True,['Batch analysis / تحليل الملفات']
+additional,semantic,What format should my CSV upload use,Batch analysis / تحليل الملفات,False,False,[]
+additional,hybrid,What format should my CSV upload use,Batch analysis / تحليل الملفات,True,True,['Batch analysis / تحليل الملفات']
+additional,tfidf,هل ممكن رفع ملف TXT,Batch analysis / تحليل الملفات,True,True,['Batch analysis / تحليل الملفات']
+additional,semantic,هل ممكن رفع ملف TXT,Batch analysis / تحليل الملفات,True,True,['Batch analysis / تحليل الملفات']
+additional,hybrid,هل ممكن رفع ملف TXT,Batch analysis / تحليل الملفات,True,True,['Batch analysis / تحليل الملفات']
+additional,tfidf,What model handles Egyptian comments,Egyptian comments / تعليقات مصرية,True,True,"['Egyptian comments / تعليقات مصرية', 'Sources / البيانات']"
+additional,semantic,What model handles Egyptian comments,Egyptian comments / تعليقات مصرية,True,True,['Egyptian comments / تعليقات مصرية']
+additional,hybrid,What model handles Egyptian comments,Egyptian comments / تعليقات مصرية,True,True,['Egyptian comments / تعليقات مصرية']
+additional,tfidf,محتاج اعرف تدريب طبقتين,Two layers / آخر طبقتين,True,True,"['Two layers / آخر طبقتين', 'Joint training / التدريب المشترك']"
+additional,semantic,محتاج اعرف تدريب طبقتين,Two layers / آخر طبقتين,True,True,"['Two layers / آخر طبقتين', 'Joint training / التدريب المشترك', 'V2 tuning / إعدادات التدريب']"
+additional,hybrid,محتاج اعرف تدريب طبقتين,Two layers / آخر طبقتين,True,True,"['Two layers / آخر طبقتين', 'Joint training / التدريب المشترك']"
+additional,tfidf,What do token colors and arrows indicate,Token colours / ألوان الكلمات,True,True,['Token colours / ألوان الكلمات']
+additional,semantic,What do token colors and arrows indicate,Token colours / ألوان الكلمات,True,True,['Token colours / ألوان الكلمات']
+additional,hybrid,What do token colors and arrows indicate,Token colours / ألوان الكلمات,True,True,['Token colours / ألوان الكلمات']
+additional,tfidf,متى استخدم FINAL في تقييم الاتفاق,Evaluation files / ملفات الاتفاق,True,True,['Evaluation files / ملفات الاتفاق']
+additional,semantic,متى استخدم FINAL في تقييم الاتفاق,Evaluation files / ملفات الاتفاق,True,True,['Evaluation files / ملفات الاتفاق']
+additional,hybrid,متى استخدم FINAL في تقييم الاتفاق,Evaluation files / ملفات الاتفاق,True,True,"['Evaluation files / ملفات الاتفاق', 'Run the app / تشغيل التطبيق']"
+additional,tfidf,Which languages do AR and EN denote,Language labels / رموز اللغة,True,True,['Language labels / رموز اللغة']
+additional,semantic,Which languages do AR and EN denote,Language labels / رموز اللغة,True,True,['Language labels / رموز اللغة']
+additional,hybrid,Which languages do AR and EN denote,Language labels / رموز اللغة,True,True,['Language labels / رموز اللغة']
+additional,tfidf,How many subword tokens fit,Length limits / حدود الطول,True,True,"['Length limits / حدود الطول', 'Token colours / ألوان الكلمات']"
+additional,semantic,How many subword tokens fit,Length limits / حدود الطول,False,False,[]
+additional,hybrid,How many subword tokens fit,Length limits / حدود الطول,True,True,['Length limits / حدود الطول']
+additional,tfidf,ليه الثقة مش مضمونة,Confidence / الثقة,True,True,['Confidence / الثقة']
+additional,semantic,ليه الثقة مش مضمونة,Confidence / الثقة,True,True,['Confidence / الثقة']
+additional,hybrid,ليه الثقة مش مضمونة,Confidence / الثقة,True,True,['Confidence / الثقة']
+additional,tfidf,Does Franco support numbers in spellings,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+additional,semantic,Does Franco support numbers in spellings,Franco / تطبيع الفرانكو,False,False,[]
+additional,hybrid,Does Franco support numbers in spellings,Franco / تطبيع الفرانكو,True,True,['Franco / تطبيع الفرانكو']
+additional,tfidf,Who won the world cup,,True,True,[]
+additional,semantic,Who won the world cup,,True,True,[]
+additional,hybrid,Who won the world cup,,True,True,[]
+additional,tfidf,ما عاصمة اليابان,,True,True,[]
+additional,semantic,ما عاصمة اليابان,,True,True,[]
+additional,hybrid,ما عاصمة اليابان,,True,True,[]
+additional,tfidf,What datasets are used,Sources / البيانات,True,True,['Sources / البيانات']
+additional,semantic,What datasets are used,Sources / البيانات,False,False,[]
+additional,hybrid,What datasets are used,Sources / البيانات,True,True,['Sources / البيانات']
+additional,tfidf,كيف اشغل التطبيق,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+additional,semantic,كيف اشغل التطبيق,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+additional,hybrid,كيف اشغل التطبيق,Run the app / تشغيل التطبيق,True,True,['Run the app / تشغيل التطبيق']
+additional,tfidf,Which files hold final agreement decisions,Evaluation files / ملفات الاتفاق,True,True,['Evaluation files / ملفات الاتفاق']
+additional,semantic,Which files hold final agreement decisions,Evaluation files / ملفات الاتفاق,True,True,['Evaluation files / ملفات الاتفاق']
+additional,hybrid,Which files hold final agreement decisions,Evaluation files / ملفات الاتفاق,True,True,['Evaluation files / ملفات الاتفاق']
+additional,tfidf,How are two layers chosen,Two layers / آخر طبقتين,True,True,"['Two layers / آخر طبقتين', 'Joint training / التدريب المشترك', 'Sentiment performance / أفضل نتيجة مشاعر']"
+additional,semantic,How are two layers chosen,Two layers / آخر طبقتين,True,True,['Two layers / آخر طبقتين']
+additional,hybrid,How are two layers chosen,Two layers / آخر طبقتين,True,True,"['Two layers / آخر طبقتين', 'Joint training / التدريب المشترك']"

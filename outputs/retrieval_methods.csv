@@ -1,0 +1,7 @@
+split,method,top1,top3
+additional,hybrid,1.0,1.0
+additional,semantic,0.75,0.75
+additional,tfidf,1.0,1.0
+development,hybrid,1.0,1.0
+development,semantic,0.7352941176470589,0.7647058823529411
+development,tfidf,0.9117647058823529,0.9705882352941176

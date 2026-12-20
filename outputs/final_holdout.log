@@ -1,0 +1,4 @@
+top1              1.0
+required_facts    1.0
+grounded          1.0
+dtype: float64

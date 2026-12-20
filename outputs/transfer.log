@@ -1,0 +1,20 @@
+scratch tag
+scratch sent
+separate tag
+separate sent
+multi sent
+Traceback (most recent call last):
+  File "D:\Assignments & Pro\Project\transfer.py", line 104, in <module>
+    main()
+  File "D:\Assignments & Pro\Project\transfer.py", line 85, in main
+    report = classification_report(
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.venv311\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.venv311\Lib\site-packages\sklearn\metrics\_classification.py", line 3088, in classification_report
+    y_type, unique_labels_, y_true, y_pred, sample_weight = _check_targets(
+                                                            ^^^^^^^^^^^^^^^
+  File "D:\Assignments & Pro\Project\.venv311\Lib\site-packages\sklearn\metrics\_classification.py", line 120, in _check_targets
+    raise ValueError(
+ValueError: Found empty input array (e.g., `y_true` or `y_pred`) while a minimum of 1 sample is required.
