@@ -18,3 +18,5 @@ Run these commands at the project root.
 - python app.py --run reproduce runs the test suite and team readiness check.
 
 The original outputs/comparison.csv predates this evaluation. For matched comparisons use outputs/option1/scores.csv. Never treat automated drafts as team labels. See TEAM_CONTRIBUTIONS.md for actual member sign-off. Keep private samples and qualitative outputs local.
+
+The consolidated `00_Main.ipynb` presents the saved evidence without retraining. `python app.py --run suite --resume` skips only hash-verified completed trials; `--force-retrain` overwrites the chosen trial group. A CPU-only Python 3.11 virtual environment is supported via `requirements.txt`. The repository root README contains the offline packaging and audit steps.

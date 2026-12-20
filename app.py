@@ -72,7 +72,7 @@ def launch(args):
     import subprocess
     import webbrowser
     python = ROOT / ".venv311/Scripts/python.exe"
-    if not python.exists() or Path(sys.executable).resolve() == python.resolve():
+    if not python.exists() or sys.prefix != sys.base_prefix or Path(sys.executable).resolve() == python.resolve():
         python = Path(sys.executable)
     if "--demo" not in args and (python != Path(sys.executable) or all(
             importlib.util.find_spec(m) for m in ("streamlit", "torch", "pandas", "sklearn", "transformers"))):
@@ -92,7 +92,7 @@ def dispatch():
     os.chdir(ROOT)
     sys.dont_write_bytecode = True
     args = sys.argv[1:]
-    if "streamlit" not in sys.modules and Path(sys.executable).resolve() != (ROOT / ".venv311/Scripts/python.exe").resolve() and (ROOT / ".venv311/Scripts/python.exe").exists():
+    if "streamlit" not in sys.modules and sys.prefix == sys.base_prefix and Path(sys.executable).resolve() != (ROOT / ".venv311/Scripts/python.exe").resolve() and (ROOT / ".venv311/Scripts/python.exe").exists():
         import subprocess
         raise SystemExit(subprocess.call([str(ROOT / ".venv311/Scripts/python.exe"), "-B", str(ROOT / "app.py"), *args]))
     if args[:1] == ["--check"]:
@@ -104,8 +104,18 @@ def dispatch():
     elif args[:1] == ["--run"]:
         if len(args) < 2 or not args[1].isidentifier() or args[1] not in SOURCES:
             raise SystemExit("Use app.py --run MODULE [arguments]")
-        sys.argv = args[1:]
-        runpy.run_module(args[1], run_name="__main__", alter_sys=True)
+        module = args[1]
+        module_args = args[2:]
+        if module == "suite":
+            modes = {"--resume": "resume", "--force-retrain": "force"}
+            selected = [modes[a] for a in module_args if a in modes]
+            module_args = [a for a in module_args if a not in modes]
+            if len(selected) > 1 or len(module_args) > 1 or any(
+                    a not in {"v3", "v2", "True", "False"} for a in module_args):
+                raise SystemExit("Use app.py --run suite [--resume | --force-retrain] [v3 | v2 | True | False]")
+            os.environ["TRAIN_MODE"] = selected[0] if selected else os.environ.get("TRAIN_MODE", "resume")
+        sys.argv = [module, *module_args]
+        runpy.run_module(module, run_name="__main__", alter_sys=True)
     elif "--ui" not in args and "streamlit" not in sys.modules:
         launch(args)
     elif "--annotation" in args:
@@ -407,7 +417,9 @@ def render():
         st.caption(f"{len(rows)} rows analyzed with {d.model.nunique()} model(s).")
         st.bar_chart(d.groupby(["model", "sentiment"]).size().unstack(fill_value=0))
     with st.expander("All results table", expanded=len(rows) > 1):
-        st.dataframe(d[["row", "model", "device", "sentiment", *SENT, "ms", "truncated"]], hide_index=True)
+        summary = d[["row", "model", "device", "sentiment", *SENT, "ms", "truncated"]].copy()
+        summary["model"] = summary.model.map(NAMES)
+        st.dataframe(summary, hide_index=True)
         st.caption("Milliseconds per row exclude model loading. Scores are uncalibrated. Up to 100 tokens and 256 XLM-R pieces.")
         safe = d.copy()
         safe["normalized"] = safe.normalized.map(lambda x: "'" + x if x.startswith(("=", "+", "-", "@")) else x)
@@ -454,16 +466,21 @@ def render_assistant():
     )
     for role, text in st.session_state.get("history", []):
         st.chat_message(role).write(text)
+    retrieval = st.selectbox("Retrieval method", ["hybrid", "tfidf", "semantic"],
+                             format_func={"hybrid": "Hybrid (recommended)", "tfidf": "TF-IDF", "semantic": "Semantic E5"}.get)
     compose = st.checkbox("Qwen synthesis • verify against evidence (slower)")
-    with st.form("assistant", clear_on_submit=True):
-        q = st.text_input("اسأل عن التشغيل، الموديلات أو النتائج", max_chars=300)
-        submitted = st.form_submit_button("Ask / اسأل")
+    q = st.text_input("اسأل عن التشغيل، الموديلات أو النتائج", max_chars=300, key="assistant_query")
+    submitted = st.button("Ask / اسأل", key="ask_assistant")
     if submitted and q.strip():
         st.chat_message("user").write(q)
         with st.spinner("Searching the local guide…"):
-            reply, hits, status = answer(
-                contextual(q, st.session_state.get("topic", "")), compose
-            )
+            try:
+                reply, hits, status = answer(
+                    contextual(q, st.session_state.get("topic", "")), compose, method=retrieval
+                )
+            except (FileNotFoundError, OSError, ValueError) as exc:
+                st.error(f"Assistant unavailable: {exc}. Verify the local E5 and Qwen model files.")
+                return
             st.session_state["topic"] = (
                 hits[0][0]["title"].split(" / ")[int(bool(re.search("[ء-ي]", q)))]
                 if hits
@@ -473,7 +490,7 @@ def render_assistant():
         st.session_state["history"] = (
             st.session_state.get("history", []) + [("user", q), ("assistant", reply)]
         )[-12:]
-        st.caption(status)
+        st.caption(f"{retrieval} • {status}")
         with st.expander("Retrieved sources / المصادر المسترجعة", expanded=True):
             for entry, score in hits:
                 st.write("APP_HELP.md — " + entry["title"] + f" ({score:.3f})")
