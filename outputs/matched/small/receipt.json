@@ -1,0 +1,23 @@
+{
+  "signature": {
+    "config": "small",
+    "inputs": {
+      "outputs\\extras\\small\\tag.pt": "a4330479024fa89cf675ab600227c158245fecdbbd26bc3c79f4d71aa61ed02d",
+      "outputs\\extras\\small\\sent.pt": "b80b8213c30cded15973a64fd07e261cf1c2079b4d253d43ead7adf4c25b28a4",
+      "data/real.jsonl": "f4977c0c8f807aba5af8092c1b8d224f20773d0e527edb20ccfb793d1ebee1dc",
+      "data/manifests/weights.json": "75d5a4f9a692288d28250c73e65157ab03b331a6c41f9a51f4bcd4ca02c8eb2f",
+      "unified.py": "d9303fba0efc3d5a621f1b0b23b0076d04a7cbaea92cf6682c414ff2e446a5fb",
+      "data_utils.py": "cfd5528764f68a6349435a41781dc1675dc281223511e5551293fe4a2385db06",
+      "normalization.py": "b59081b5b5d5b3738750154deab64f0f502ef77283a5fe96a1c37eb8c862322a",
+      "franco.py": "3111dad417eb5e9cab201cb9b90b546d42fe71b822d52bc29791476437ab775b",
+      "engine.py": "2f1e8da587d7a5072836bd09fe2bca5c48dae5bc10dc03170133d28af360490c",
+      "models.py": "0c7ca41dfb01ca7c6659a2f03f52b93ca5a1121cf85657ba2e3a0553058f4df1",
+      "linear_inference.py": "9d1e87d3bb3209d2ffefc7bc5eac4f330f4b563007e91eaff5b96355c05c671e",
+      "extras.py": "dab29e9ea5abdc5b91de421f3ed5c31b6f194e5c284b2fa14134edbe8cb37d48"
+    }
+  },
+  "outputs": {
+    "outputs\\matched\\small\\predictions.json": "46bdf730a61a73db32a36acee4c5a8b96765c04b604d2c410bf2fa84952cd9aa",
+    "outputs\\matched\\small\\cost.json": "80696bfc7f5376c6f1ac09365f81f7f9636b79cd5cd6fffb7199861e2a4ad1b1"
+  }
+}
